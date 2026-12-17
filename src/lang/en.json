@@ -1,0 +1,171 @@
+{
+  "__MODULE_ID__": {
+    "Settings": {
+      "ReportIssue": "Report an issue",
+      "Debug": {
+        "Name": "Enable debug logging",
+        "Hint": "Write additional module messages to this browser's console."
+      },
+      "Reset": {
+        "Name": "Restore defaults",
+        "Label": "Reset settings to default",
+        "Confirm": "Reset settings",
+        "Cancel": "Cancel",
+        "Prompt": "Restore this module's visible settings to their defaults? World settings affect everyone. Personal settings apply to your user or browser. Save other pending edits before continuing."
+      }
+    },
+    "Application": {
+      "Title": "Module settings",
+      "Description": "Manage this module's diagnostics for your current client.",
+      "DebugLabel": "Debug logging",
+      "Enabled": "Enabled",
+      "Disabled": "Disabled",
+      "EnableDebug": "Enable debug logging",
+      "DisableDebug": "Disable debug logging",
+      "Note": "Saved for this client."
+    },
+    "Warnings": {
+      "LibWrapperFallback": "This module is using its basic libWrapper fallback. Enable the libWrapper module to improve compatibility with other modules."
+    },
+    "Errors": {
+      "Operation": "{operation} failed. See the browser console for details."
+    },
+    "setting": {
+      "debug": {
+        "name": "Enable debugging",
+        "hint": "Print debug messages of this module to the browser console."
+      },
+      "enable-default": {
+        "name": "Enable Faction for all tokens",
+        "hint": "Token faction will be enabled by default for all tokens. You can still disable it for specific tokens."
+      },
+      "color-from": {
+        "name": "Generate Faction Color From",
+        "hint": "Choose the source of the faction color of a token.",
+        "opt": {
+          "token-disposition": "Default: A Token's Disposition",
+          "actor-folder-color": "An Actor's Folder Color"
+        }
+      },
+      "base-opacity": {
+        "name": "Base Opacity",
+        "hint": "Set the alpha gradient on the texture"
+      },
+      "fillTexture": {
+        "name": "Fill the texture",
+        "hint": "Check if you want to fill the texture under the token"
+      },
+      "frame-style": {
+        "name": "Frame Render Style",
+        "hint": "Choose how the faction frame is drawn.",
+        "opt": {
+          "flat": "Default: Flat",
+          "beveled": "Beveled"
+        }
+      },
+      "frame-opacity": {
+        "name": "Frame Opacity",
+        "hint": "Set the opacity of the faction frame."
+      },
+      "removeBorders": {
+        "name": "Remove Borders",
+        "hint": "Remove the border from specific tokens"
+      },
+      "permanentBorder": {
+        "name": "Selected Token Borders",
+        "hint": "Selected tokens have double width borders"
+      },
+      "borderWidth": {
+        "name": "Border Width",
+        "hint": "Override border width"
+      },
+      "borderGridScale": {
+        "name": "Grid Scaling",
+        "hint": "Scale border width to grid size, based on 100px grid"
+      },
+      "borderOffset": {
+        "name": "Border Offset",
+        "hint": "Customize border offset"
+      },
+      "circleBorders": {
+        "name": "Circular Borders",
+        "hint": "Draw the faction border as a circle."
+      },
+      "scaleBorder": {
+        "name": "Scale Borders",
+        "hint": "Scales token border according to the 'scale' token setting"
+      },
+      "hudEnable": {
+        "name": "Token Faction HUD element",
+        "hint": "Add Token HUD element to disable/enable borderstoken faction"
+      },
+      "hudColumn": {
+        "name": "HUD Column",
+        "hint": "Which HUD column to place the button in"
+      },
+      "hudTopBottom": {
+        "name": "HUD Top/Bottom",
+        "hint": "Where to place the button in the column"
+      },
+      "controlledColor": {
+        "name": "Color: Controlled",
+        "hint": "Inner color of a controlled token border."
+      },
+      "controlledColorEx": {
+        "name": "Color: Controlled External",
+        "hint": "Outer color of a controlled token border."
+      },
+      "hostileColor": {
+        "name": "Color: Hostile",
+        "hint": "Inner color of a hostile token border."
+      },
+      "hostileColorEx": {
+        "name": "Color: Hostile External",
+        "hint": "Outer color of a hostile token border."
+      },
+      "friendlyColor": {
+        "name": "Color: Friendly",
+        "hint": "Inner color of a friendly token border."
+      },
+      "friendlyColorEx": {
+        "name": "Color: Friendly External",
+        "hint": "Outer color of a friendly token border."
+      },
+      "neutralColor": {
+        "name": "Color: Neutral",
+        "hint": "Inner color of a neutral token border."
+      },
+      "neutralColorEx": {
+        "name": "Color: Neutral External",
+        "hint": "Outer color of a neutral token border."
+      },
+      "partyColor": {
+        "name": "Color: Party",
+        "hint": "Inner color of a party token border."
+      },
+      "partyColorEx": {
+        "name": "Color: Party External",
+        "hint": "Outer color of a party token border."
+      },
+      "actorFolderColorEx": {
+        "name": "Color: Actor Folder External",
+        "hint": "Outer color of a token border colored by its actor folder."
+      }
+    },
+    "tokeconfig": {
+      "factions": "Factions",
+      "enableBorder": "Enable border",
+      "customBorder": "Custom border",
+      "customColorInt": "Custom color token (INT)",
+      "customColorExt": "Custom color token (EXT)",
+      "customFrameOpacity": "Custom color token Frame Opacity",
+      "customBaseOpacity": "Custom color token Base Opacity",
+      "customColor": "Custom color faction"
+    },
+    "label": {
+      "chooseCustomColorToken": "Choose toogle border faction color",
+      "applyCustomColor": "Apply custom color",
+      "doNothing": "Do nothing"
+    }
+  }
+}

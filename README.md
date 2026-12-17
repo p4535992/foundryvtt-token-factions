@@ -16,7 +16,6 @@
 
 ### If you want to buy me a coffee [![alt-text](https://img.shields.io/badge/-Patreon-%23ff424d?style=for-the-badge)](https://www.patreon.com/p4535992)
 
-
 This module will allow you to assign tokens to factions by using the token's disposition colors, the token actor's folder color, or defining your own custom replacement colors for token dispositions.
 
 ![alt text](./wiki/module-on.png?raw=true)
@@ -32,10 +31,11 @@ Artwork and assets kindly provided by and used with permission of Caeora. [www.c
 It's always easiest to install modules from the in game add-on browser.
 
 To install this module manually:
+
 1.  Inside the Foundry "Configuration and Setup" screen, click "Add-on Modules"
 2.  Click "Install Module"
 3.  In the "Manifest URL" field, paste the following url:
-`https://raw.githubusercontent.com/p4535992/foundryvtt-token-factions/master/src/module.json`
+    `https://raw.githubusercontent.com/p4535992/foundryvtt-token-factions/master/src/module.json`
 4.  Click 'Install' and wait for installation to complete
 5.  Don't forget to enable the module in game using the "Manage Module" button
 
@@ -126,69 +126,45 @@ Setting this value to anything lower than 1 will allow the map background or tok
 
 # API
 
+The module exposes a client API at `game.modules.get("token-factions").api` once Foundry's `init` hook has run. Readiness, settings and remote-call helpers are documented in the [API reference](./wiki/api/api.md).
 
-### game.modules.get('token-factions').api.retrieveBorderFactionsColorFromToken(tokenIdOrName:string) ⇒ <code>string</code>
+## async game.modules.get('token-factions').api.setEnableTokenBorderFaction(tokenIdOrName, enabled) ⇒ <code>Promise&lt;void&gt;</code>
 
-A method to retrieve the string color hex border of a token on the canvas founded by id or name
+Enable or disable the faction border of a single token on the canvas.
 
-**Returns**: <code>string</code>
+| Param         | Type                 | Description                         |
+| ------------- | -------------------- | ----------------------------------- |
+| tokenIdOrName | <code>string</code>  | The token id or name (if found)     |
+| enabled       | <code>boolean</code> | Whether the faction border is drawn |
 
-| Param | Type | Description | Default |
-| --- | --- | --- | --- |
-| tokenIdOrName | <code>string</code> | The oken id or name (if founded) | <code>#000000</code> |
+## async game.modules.get('token-factions').api.setEnableTokensBorderFaction(tokenIdsOrNames, enabled) ⇒ <code>Promise&lt;void&gt;</code>
 
-### async game.modules.get('token-factions').api.disableDrawBorderFactionsFromTokens(tokenIdsOrNames:string[]) ⇒ <code>Promise&lt;void&gt;</code>
+Enable or disable the faction border of several tokens on the canvas. Individual failures are reported as warnings.
 
-A method to disable the draw border factions on a array of tokens on the canvas founded by id or name
+| Param           | Type                  | Description                                |
+| --------------- | --------------------- | ------------------------------------------ |
+| tokenIdsOrNames | <code>string[]</code> | The array of token ids or names (if found) |
+| enabled         | <code>boolean</code>  | Whether the faction border is drawn        |
 
-**Returns**: <code>Promise&lt;void&gt;</code>
+## async game.modules.get('token-factions').api.isTokenBorderEnabled(tokenIdOrName) ⇒ <code>Promise&lt;boolean&gt;</code>
 
-| Param | Type | Description | Default |
-| --- | --- | --- | --- |
-| tokenIdsOrNames | <code>string[]</code> | The array of token ids or names (if founded) | <code>undefined</code> |
+Read whether the faction border is enabled for a token, falling back to the module default when the token has no flag.
 
-### async game.modules.get('token-factions').api.disableDrawBorderFactionsFromToken(tokenIdOrName:string) ⇒ <code>Promise&lt;void&gt;</code>
+| Param         | Type                | Description                     |
+| ------------- | ------------------- | ------------------------------- |
+| tokenIdOrName | <code>string</code> | The token id or name (if found) |
 
+## async game.modules.get('token-factions').api.getTokenBorderFactionColor(tokenIdOrName) ⇒ <code>Promise&lt;FactionBorderGraphics | undefined&gt;</code>
 
-A method to disable the draw border factions on a token founded by id or name
+Read the inner (`INT`) and outer (`EX`) border colors of a token, preferring the token custom colors over the module settings.
 
-**Returns**: <code>Promise&lt;void&gt;</code>
+| Param         | Type                | Description                     |
+| ------------- | ------------------- | ------------------------------- |
+| tokenIdOrName | <code>string</code> | The token id or name (if found) |
 
-| Param | Type | Description | Default |
-| --- | --- | --- | --- |
-| tokenIdOrName | <code>string</code> | The token id or name (if founded) | <code>undefined</code> |
+## async game.modules.get('token-factions').api.updateAllTokens() ⇒ <code>Promise&lt;void&gt;</code>
 
-
-### async game.modules.get('token-factions').api.enableDrawBorderFactionsFromTokens(tokenIdsOrNames:string[]) ⇒ <code>Promise&lt;void&gt;</code>
-
-A method to enable the draw border factions on a array of tokens on the canvas founded by id or name
-
-**Returns**: <code>Promise&lt;void&gt;</code>
-
-| Param | Type | Description | Default |
-| --- | --- | --- | --- |
-| tokenIdsOrNames | <code>string[]</code> | The array of token ids or names (if founded) | <code>undefined</code> |
-
-
-### async game.modules.get('token-factions').api.enableDrawBorderFactionsFromToken(tokenIdOrName:string) ⇒ <code>Promise&lt;void&gt;</code>
-
-
-A method to enable the draw border factions on a token founded by id or name
-
-**Returns**: <code>Promise&lt;void&gt;</code>
-
-| Param | Type | Description | Default |
-| --- | --- | --- | --- |
-| tokenIdOrName | <code>string</code> | The token id or name (if founded) | <code>undefined</code> |
-
-# Build
-
-## Install all packages
-
-```bash
-npm install
-```
-## npm build scripts
+Redraw the faction border of every token on the canvas.
 
 # Build
 
@@ -198,67 +174,42 @@ npm install
 npm install
 ```
 
-### dev
+## npm scripts
 
-`dev` will let you develop you own code with hot reloading on the browser
+| Script                    | Purpose                                                                            |
+| ------------------------- | ---------------------------------------------------------------------------------- |
+| `npm run dev`             | Build the module in development mode into `dist/`                                  |
+| `npm run watch`           | Rebuild in development mode whenever a source file changes                         |
+| `npm run hot`             | Serve the module with Vite hot reloading against a local Foundry installation      |
+| `npm run build`           | Build the production bundle into `dist/`                                           |
+| `npm run stage`           | Build a release stage directory                                                    |
+| `npm run clean`           | Remove generated output                                                            |
+| `npm run lint`            | Run ESLint over the project and validate the JSON sources                          |
+| `npm run lint:fix`        | Run ESLint with the fix argument                                                   |
+| `npm run format`          | Apply the Prettier configuration [here](./.prettierrc.json)                        |
+| `npm run format:check`    | Verify formatting without writing files                                            |
+| `npm run types`           | Generate the JSDoc type declarations used by editors                               |
+| `npm run types:check`     | Type-check the JavaScript sources and the validation project                       |
+| `npm run docs`            | Generate the API documentation                                                     |
+| `npm run docs:check`      | Generate the API documentation with warnings treated as errors                     |
+| `npm test`                | Run the Node test suite                                                            |
+| `npm run check`           | Run lint, format, types, docs, tests, build and the distribution check in sequence |
+| `npm run verify:package`  | Verify the packaged release against the manifest and changelog                     |
+| `npm run release:prepare` | Build the release artifacts                                                        |
+| `npm run link`            | Link the built module into a local Foundry installation                            |
+| `npm run foundry`         | Run the Foundry helper commands                                                    |
+| `npm run pack`            | Compile declared compendium packs                                                  |
+| `npm run unpack`          | Extract declared compendium packs                                                  |
+| `npm run rename-module`   | Rename the module identity in the manifest, package metadata and constants         |
+| `npm run upstream:check`  | Compare the project with the template repository                                   |
 
-```bash
-npm run dev
-```
+See the [development guide](./wiki/development.md) for the full toolchain, the [configuration guide](./wiki/configuration.md) for the project conventions, and the [verification guide](./wiki/verification.md) for the checks.
 
-### build
-
-`build` will build and set up a symlink between `dist` and your `dataPath`.
-
-```bash
-npm run build
-```
-
-### build:watch
-
-`build:watch` will build and watch for changes, rebuilding automatically.
-
-```bash
-npm run build:watch
-```
-
-### prettier-format
-
-`prettier-format` launch the prettier plugin based on the configuration [here](./.prettierrc)
-
-```bash
-npm run-script prettier-format
-```
-
-### lint
-
-`lint` launch the eslint process based on the configuration [here](./.eslintrc.json)
-
-```bash
-npm run-script lint
-```
-
-### lint:fix
-
-`lint:fix` launch the eslint process with the fix argument
-
-```bash
-npm run-script lint:fix
-```
-
-### prettier-format
-
-`prettier-format` launch the prettier plugin based on the configuration [here](./.prettierrc)
-
-```bash
-npm run-script prettier-format
-```
-
-## [Changelog](./changelog.md)
+## [Changelog](./CHANGELOG.md)
 
 ## Issues
 
-Any issues, bugs, or feature requests are always welcome to be reported directly to the [Issue Tracker](https://github.com/p4535992/foundryvtt-token-factions/issues ), or using the [Bug Reporter Module](https://foundryvtt.com/packages/bug-reporter/).
+Any issues, bugs, or feature requests are always welcome to be reported directly to the [Issue Tracker](https://github.com/p4535992/foundryvtt-token-factions/issues), or using the [Bug Reporter Module](https://foundryvtt.com/packages/bug-reporter/).
 
 ## License
 

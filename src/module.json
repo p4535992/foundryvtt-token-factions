@@ -3,7 +3,11 @@
   "title": "Token Factions",
   "description": "Generate token bases based on token disposition or actor folder color.",
   "version": "13.0.0",
-  "library": "false",
+  "compatibility": {
+    "minimum": "13",
+    "verified": "13",
+    "maximum": "13"
+  },
   "authors": [
     {
       "name": "Valmar",
@@ -19,77 +23,34 @@
     },
     {
       "name": "p4535992",
-      "url": "https://github.com/p4535992",
-      "discord": "",
-      "twitter": "",
-      "patreon": "",
-      "github": "p4535992",
-      "ko-fi": "",
-      "reddit": "",
-      "email": ""
+      "url": "https://github.com/p4535992"
     }
   ],
-  "type": "module",
-  "socket": true,
-  "includes": [
-    "./assets/**",
-    "./lang/**",
-    "./languages/**",
-    "./scripts/**",
-    "./styles/**",
-    "./templates/**",
-    "./module.json",
-    "./README.md",
-    "./icons/**",
-    "./packs/**"
-  ],
-  "media": [
-    {
-      "type": "icon",
-      "location": ""
-    },
-    {
-      "type": "cover",
-      "location": ""
-    },
-    {
-      "type": "screenshot",
-      "location": ""
-    }
-  ],
+  "esmodules": ["module.js"],
+  "scripts": [],
+  "styles": ["styles/module.css"],
   "languages": [
     {
       "lang": "en",
       "name": "English",
-      "path": "languages/en.json"
+      "path": "lang/en.json"
     }
   ],
   "packs": [],
-  "systems": [],
-  "scripts": [],
-  "esmodules": ["module.js"],
-  "styles": ["styles/style.css"],
-  "compatibility": {
-    "minimum": 13,
-    "verified": 13,
-    "maximum": 13
-  },
-  "url": "https://github.com/p4535992/foundryvtt-token-factions",
-  "manifest": "https://github.com/p4535992/foundryvtt-token-factions/releases/download/13.0.0/module.json",
-  "download": "https://github.com/p4535992/foundryvtt-token-factions/releases/download/13.0.0/module.zip",
-  "readme": "https://github.com/p4535992/foundryvtt-token-factions/blob/master/README.md",
-  "changelog": "https://github.com/p4535992/foundryvtt-token-factions/blob/master/CHANGELOG.md",
-  "bugs": "https://github.com/p4535992/foundryvtt-token-factions/issues",
+  "packFolders": [],
+  "persistentStorage": false,
   "relationships": {
     "systems": [],
-    "requires": [
-      {
-        "id": "lib-wrapper",
-        "type": "module",
-        "manifest": "https://github.com/ruipin/fvtt-lib-wrapper/releases/latest/download/module.json",
-        "compatibility": {}
-      }
-    ],
-    "conflicts": []
-  }
+    "requires": []
+  },
+  "socket": true,
+  "library": false,
+  "url": "https://github.com/p4535992/foundryvtt-token-factions",
+  "manifest": "https://github.com/p4535992/foundryvtt-token-factions/releases/latest/download/module.json",
+  "download": "https://github.com/p4535992/foundryvtt-token-factions/releases/download/13.0.0/module.zip",
+  "license": "https://github.com/p4535992/foundryvtt-token-factions/blob/main/LICENSE",
+  "readme": "https://github.com/p4535992/foundryvtt-token-factions/blob/main/README.md",
+  "bugs": "https://github.com/p4535992/foundryvtt-token-factions/issues",
+  "changelog": "https://github.com/p4535992/foundryvtt-token-factions/blob/main/CHANGELOG.md",
+  "media": []
 }
