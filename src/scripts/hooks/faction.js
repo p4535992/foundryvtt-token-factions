@@ -5,7 +5,7 @@
 
 import { handleRenderSettingsConfig } from "../config-settings.js";
 import { renderTokenConfig } from "../config-token.js";
-import { MODULE_ID } from "../constants.js";
+import { MODULE_ID, translationKey } from "../constants.js";
 import { handleRenderHUD } from "../hud.js";
 import { logger } from "../logger.js";
 import { TokenFactions } from "../factions.js";
@@ -87,13 +87,42 @@ function handleUpdateFolder(folder, changes) {
 /**
  * Redraw a token that refreshed its border or its visibility.
  * @param {any} token - Token placeable that was refreshed.
- * @param {{ refreshBorder?: boolean, refreshVisibility?: boolean }} [options] - Refresh options.
+ * @param {{ refreshBorder?: boolean, refreshVisibility?: boolean, refreshState?: boolean }} [options] - Refresh flags.
  * @returns {void}
  */
 function handleRefreshToken(token, options) {
-  if (token.faction && (options?.refreshBorder || options?.refreshVisibility)) {
+  if (!token.faction) return;
+
+  if (options?.refreshBorder || options?.refreshVisibility) {
     token.faction.updateToken();
+    return;
   }
+
+  if (options?.refreshState) {
+    token.faction.syncVisibility();
+  }
+}
+
+/**
+ * Add the scene control that toggles the faction border of every token of the scene.
+ * @param {Record<string, any>} controls - Scene control groups keyed by control identifier.
+ * @returns {void}
+ */
+function handleGetSceneControlButtons(controls) {
+  const tokenTools = controls?.tokens?.tools;
+  if (!tokenTools) return;
+
+  tokenTools.toggleFactionBorders = {
+    name: "toggleFactionBorders",
+    title: translationKey("controls.toggleSceneBorders"),
+    icon: "fa-solid fa-user-shield",
+    order: Object.keys(tokenTools).length,
+    button: true,
+    visible: game.user?.isGM ?? false,
+    onChange: () => {
+      void TokenFactions.toggleSceneTokensBorder();
+    },
+  };
 }
 
 /**
@@ -114,4 +143,5 @@ export function registerFactionHooks() {
   Hooks.on("updateFolder", handleUpdateFolder);
   Hooks.on("renderTokenHUD", handleRenderHUD);
   Hooks.on("refreshToken", handleRefreshToken);
+  Hooks.on("getSceneControlButtons", handleGetSceneControlButtons);
 }

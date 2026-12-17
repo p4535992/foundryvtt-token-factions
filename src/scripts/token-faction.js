@@ -5,7 +5,7 @@
 
 import { MODULE_ID } from "./constants.js";
 import { logger } from "./logger.js";
-import { drawBorderFaction } from "./render.js";
+import { drawBorderFaction, isTokenVisible } from "./render.js";
 
 /**
  * Border container attached to a token placeable.
@@ -45,6 +45,18 @@ export class TokenFaction {
 
     logger.debug("Updating token %s", this.token.document.name);
     drawBorderFaction(this.token);
+  }
+
+  /**
+   * Align the visibility of the border container with the visibility of the token.
+   * @returns {void}
+   */
+  syncVisibility() {
+    if (!this.container) {
+      return;
+    }
+
+    this.container.visible = isTokenVisible(this.token);
   }
 
   /**

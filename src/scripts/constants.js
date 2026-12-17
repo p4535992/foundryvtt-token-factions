@@ -8,7 +8,7 @@ export const MODULE_ID = "token-factions";
 /** Display name used in application windows. */
 export const MODULE_TITLE = "Token Factions";
 /** Source version validated against the manifest. */
-export const MODULE_VERSION = "13.0.0";
+export const MODULE_VERSION = "14.0.0";
 /** Base path for resources served by this module. */
 export const MODULE_PATH = `modules/${MODULE_ID}`;
 

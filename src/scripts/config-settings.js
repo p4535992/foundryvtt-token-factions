@@ -13,6 +13,7 @@ import { ModuleSettings } from "./settings.js";
  * @returns {void}
  */
 export function handleRenderSettingsConfig(_app, html) {
+  const root = $(html);
   const colorSettings = [
     [SETTINGS.NEUTRAL_COLOR, ModuleSettings.getNeutralColor()],
     [SETTINGS.FRIENDLY_COLOR, ModuleSettings.getFriendlyColor()],
@@ -28,7 +29,7 @@ export function handleRenderSettingsConfig(_app, html) {
   ];
 
   for (const [key, value] of colorSettings) {
-    html
+    root
       .find(`[name="${MODULE_ID}.${key}"]`)
       .parent()
       .append(`<input type="color" value="${value}" data-edit="${MODULE_ID}.${key}">`);

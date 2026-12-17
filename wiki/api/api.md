@@ -64,6 +64,8 @@ await api.setEnableTokensBorderFaction(["Goblin A", "Goblin B"], true);
 console.log(await api.isTokenBorderEnabled("Goblin Boss"));
 console.log(await api.getTokenBorderFactionColor("Goblin Boss"));
 await api.updateAllTokens();
+console.log(await api.setSceneTokensBorderFaction(false));
+console.log(await api.toggleSceneTokensBorderFaction());
 ```
 
 - `setEnableTokenBorderFaction(tokenIdOrName, enabled)` stores the `enableBorder` flag on the token document and returns a promise for `void`. A flag write failure is logged and rethrown.
@@ -71,6 +73,8 @@ await api.updateAllTokens();
 - `isTokenBorderEnabled(tokenIdOrName)` returns the stored flag, or the `enable-default` world setting when the token has no flag. It returns `false` for an unknown token or a read failure.
 - `getTokenBorderFactionColor(tokenIdOrName)` returns `{ INT, EX }` with `Color` instances. Custom token colors win over the disposition, party and actor-folder colors from the module settings. It returns `undefined` for an unknown token or a read failure.
 - `updateAllTokens()` redraws every token on the canvas and returns a promise for `void`.
+- `setSceneTokensBorderFaction(enabled)` stores the flag on every token of the active scene and resolves with the number of updated tokens. A non-boolean argument throws a `TypeError`.
+- `toggleSceneTokensBorderFaction()` disables the scene borders when at least one token of the scene draws its border and enables them otherwise. It resolves with the applied state. The same action is available from the token scene control button and from the `Ctrl+Shift+B` keybinding reserved to game masters.
 
 ## Documenting a derived module
 

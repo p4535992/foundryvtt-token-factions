@@ -166,6 +166,18 @@ Read the inner (`INT`) and outer (`EX`) border colors of a token, preferring the
 
 Redraw the faction border of every token on the canvas.
 
+## async game.modules.get('token-factions').api.setSceneTokensBorderFaction(enabled) ⇒ <code>Promise&lt;number&gt;</code>
+
+Store the `enableBorder` flag on every token of the active scene and resolve with the number of updated tokens.
+
+| Param   | Type                 | Description                                |
+| ------- | -------------------- | ------------------------------------------ |
+| enabled | <code>boolean</code> | Whether the scene tokens draw their border |
+
+## async game.modules.get('token-factions').api.toggleSceneTokensBorderFaction() ⇒ <code>Promise&lt;boolean&gt;</code>
+
+Disable the scene borders when at least one token of the scene draws its border and enable them otherwise. Resolve with the applied state. The token scene control button and the `Ctrl+Shift+B` keybinding reserved to game masters run the same action.
+
 # Build
 
 ## Install all packages

@@ -52,6 +52,7 @@ export function drawBorderFaction(token) {
 
   if (shouldSkipDrawing(token)) {
     logger.debug("Skipping drawing border for token %s", token.document.name);
+    token.faction.container.visible = false;
     return;
   }
 
@@ -73,6 +74,7 @@ export function drawBorderFaction(token) {
 
   // Reset container position
   token.faction.container.position.set(0, 0);
+  token.faction.container.visible = true;
 
   if (frameStyle === TokenFactions.TOKEN_FACTIONS_FRAME_STYLE.BELEVELED) {
     drawBeveledBorder(token, token.faction.container, borderColor);
@@ -91,12 +93,33 @@ export function dropTokenBoarder(token) {
 }
 
 /**
+ * Decide whether a token is visible to the current user.
+ * @param {any} token - Token placeable to inspect.
+ * @returns {boolean} Whether the token and its faction border may be displayed.
+ */
+export function isTokenVisible(token) {
+  if (!token) {
+    return false;
+  }
+
+  try {
+    if (typeof token.isVisible === "boolean") {
+      return token.isVisible;
+    }
+  } catch {
+    // Fall back to the placeable visibility flag when the canvas visibility is not ready.
+  }
+
+  return Boolean(token.visible);
+}
+
+/**
  * Decide whether a token should not receive a faction border.
  * @param {any} token - Token placeable to inspect.
  * @returns {boolean}
  */
 export function shouldSkipDrawing(token) {
-  if (!token.visible) {
+  if (!isTokenVisible(token)) {
     return true;
   }
 

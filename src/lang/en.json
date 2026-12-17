@@ -166,6 +166,15 @@
       "chooseCustomColorToken": "Choose toogle border faction color",
       "applyCustomColor": "Apply custom color",
       "doNothing": "Do nothing"
+    },
+    "controls": {
+      "toggleSceneBorders": "Toggle faction borders of this scene"
+    },
+    "keybindings": {
+      "toggleSceneBorders": {
+        "name": "Toggle faction borders of this scene",
+        "hint": "Enable or disable the faction border of every token of the active scene."
+      }
     }
   }
 }

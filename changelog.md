@@ -4,6 +4,21 @@ Notable changes to this module are recorded here. Entries are curated by maintai
 
 ## [Unreleased]
 
+## [14.0.0] - 2026-12-17
+
+### Added
+
+- Scene control button, `Ctrl+Shift+B` keybinding and the `setSceneTokensBorderFaction` and `toggleSceneTokensBorderFaction` API methods to toggle the faction border of every token of the active scene.
+
+### Changed
+
+- Manifest compatibility raised to Foundry Virtual Tabletop 14 (minimum, verified and maximum).
+
+### Fixed
+
+- Faction borders follow the token visibility of the current user, so tokens hidden by fog of war, line of sight or the hidden state no longer show a border to players.
+- The border container is synchronized again when a token refreshes its state, and the settings color pickers are appended to the ApplicationV2 render element instead of failing on the raw element.
+
 ## [13.0.0] - 2026-12-17
 
 ### Changed

@@ -3,6 +3,7 @@
  * @module
  */
 
+import { FLAGS, MODULE_ID } from "./constants.js";
 import { logger } from "./logger.js";
 import { TokenFaction } from "./token-faction.js";
 import { initTexture as initTextures } from "./render.js";
@@ -109,6 +110,46 @@ export class TokenFactions {
     game.canvas?.tokens?.placeables.forEach((token) => {
       token?.faction?.updateToken();
     });
+  }
+
+  /**
+   * Read whether any token of the active scene draws its faction border.
+   * @returns {boolean} Whether at least one scene token has the border enabled.
+   */
+  static isSceneBorderEnabled() {
+    const tokens = game.canvas?.tokens?.placeables ?? [];
+    return tokens.some((token) => token.getFactionEnableBorder() ?? ModuleSettings.getEnableDefault());
+  }
+
+  /**
+   * Set the faction border flag of every token of the active scene.
+   * @param {boolean} enabled - Whether the scene tokens draw their border.
+   * @returns {Promise<number>} Number of tokens that received the flag.
+   */
+  static async setSceneTokensBorder(enabled) {
+    const tokens = game.canvas?.tokens?.placeables ?? [];
+    let updated = 0;
+
+    for (const token of tokens) {
+      try {
+        await token.document.setFlag(MODULE_ID, FLAGS.FACTION_ENABLE_BORDER, enabled);
+        updated += 1;
+      } catch (error) {
+        logger.error("Failed to update the faction border of token '%s':", token.document?.name, error);
+      }
+    }
+
+    return updated;
+  }
+
+  /**
+   * Toggle the faction border of every token of the active scene.
+   * @returns {Promise<boolean>} State applied to the scene tokens.
+   */
+  static async toggleSceneTokensBorder() {
+    const enabled = !TokenFactions.isSceneBorderEnabled();
+    await TokenFactions.setSceneTokensBorder(enabled);
+    return enabled;
   }
 
   /**

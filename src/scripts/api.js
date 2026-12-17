@@ -258,6 +258,32 @@ export class ModuleApi {
   }
 
   /**
+   * Set the faction border flag of every token of the active scene.
+   * @param {boolean} enabled - Whether the scene tokens draw their border.
+   * @returns {Promise<number>} Number of tokens that received the flag.
+   */
+  async setSceneTokensBorderFaction(enabled) {
+    if (typeof enabled !== "boolean") {
+      throw new TypeError("enabled must be a boolean");
+    }
+    const { TokenFactions } = await import("./factions.js");
+    const updated = await TokenFactions.setSceneTokensBorder(enabled);
+    logger.debug("%s faction border for %d scene tokens", enabled ? "Enabled" : "Disabled", updated);
+    return updated;
+  }
+
+  /**
+   * Toggle the faction border of every token of the active scene.
+   * @returns {Promise<boolean>} State applied to the scene tokens.
+   */
+  async toggleSceneTokensBorderFaction() {
+    const { TokenFactions } = await import("./factions.js");
+    const enabled = await TokenFactions.toggleSceneTokensBorder();
+    logger.debug("%s faction border for the scene tokens", enabled ? "Enabled" : "Disabled");
+    return enabled;
+  }
+
+  /**
    * Resolve the readiness promise after initialization completes.
    * @internal
    * @returns {void}
