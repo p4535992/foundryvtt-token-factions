@@ -274,7 +274,6 @@ npm install
 | `npm run foundry`         | Run the Foundry helper commands                                                    |
 | `npm run pack`            | Compile declared compendium packs                                                  |
 | `npm run unpack`          | Extract declared compendium packs                                                  |
-| `npm run rename-module`   | Rename the module identity in the manifest, package metadata and constants         |
 | `npm run upstream:check`  | Compare the project with the template repository                                   |
 
 See the [development guide](./wiki/development.md) for the full toolchain, the [configuration guide](./wiki/configuration.md) for the project conventions, and the [verification guide](./wiki/verification.md) for the checks.
