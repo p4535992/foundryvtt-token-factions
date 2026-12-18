@@ -18,7 +18,7 @@
   "engines": {
     "node": ">=24.14.1 <25"
   },
-  "packageManager": "npm@11.9.0",
+  "packageManager": "npm@11.21.3",
   "scripts": {
     "dev": "node build/build.js --mode development",
     "watch": "node build/build.js --mode development --watch",
@@ -39,7 +39,6 @@
     "foundry": "node build/foundry.js",
     "pack": "node build/packs.js pack",
     "unpack": "node build/packs.js unpack",
-    "rename-module": "node build/rename.js",
     "upstream:check": "node build/upstream.js",
     "types": "tsc -p jsconfig.json",
     "types:check": "npm run types && tsc -p jsconfig.validation.json",
