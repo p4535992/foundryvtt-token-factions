@@ -33,7 +33,7 @@ await game.modules.get("example-module").api.openSettings();
 
 ## Local setup
 
-Use the Node 24 version selected by `.nvmrc`. From the repository root, install the locked dependencies.
+Use Node.js from `.nvmrc` and the npm version in the `packageManager` field of `package.json`. From the repository root, install the locked dependencies.
 
 ```sh
 nvm use
