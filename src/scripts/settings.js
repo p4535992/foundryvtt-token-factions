@@ -5,7 +5,7 @@
 
 import { DEFAULTS, MODULE_ID, SETTINGS, translationKey } from "./constants.js";
 import { registerResetMenu } from "./settings-reset.js";
-import { configureLogging } from "./logger.js";
+import { configureLogging, logger } from "./logger.js";
 
 /** Module-scoped settings keys for diagnostics. */
 export const SETTING_KEYS = Object.freeze({
@@ -13,7 +13,7 @@ export const SETTING_KEYS = Object.freeze({
 });
 
 /** World settings registered by the module, in display order. */
-const WORLD_SETTINGS = [
+export const WORLD_SETTINGS = Object.freeze([
   { key: SETTINGS.ENABLE_DEFAULT, type: Boolean, default: DEFAULTS.ENABLE_DEFAULT },
   {
     key: SETTINGS.COLOR_FROM,
@@ -82,7 +82,19 @@ const WORLD_SETTINGS = [
   { key: SETTINGS.PARTY_COLOR, type: String, default: DEFAULTS.PARTY_COLOR },
   { key: SETTINGS.PARTY_COLOR_EX, type: String, default: DEFAULTS.PARTY_COLOR_EX },
   { key: SETTINGS.ACTOR_FOLDER_COLOR_EX, type: String, default: DEFAULTS.ACTOR_FOLDER_COLOR_EX },
-];
+]);
+
+/**
+ * Find the definition of a registered module setting.
+ * @param {string} key - Persisted setting key.
+ * @returns {{key: string, type: Function, default: any, choices?: Record<string, string>, range?: {min: number, max: number}} | undefined} Setting definition, or undefined for an unknown key.
+ */
+export function getSettingDefinition(key) {
+  if (key === SETTING_KEYS.debug) {
+    return { key: SETTING_KEYS.debug, type: Boolean, default: DEFAULTS.DEBUG };
+  }
+  return WORLD_SETTINGS.find((definition) => definition.key === key);
+}
 
 /**
  * Read one stored module setting.
@@ -131,6 +143,17 @@ function addIssueTrackerLink(_app, element) {
 }
 
 /**
+ * Redraw every token after a world setting changed.
+ * Foundry 14 calls the setting onChange callback instead of the retired updateSetting hook.
+ * @returns {void}
+ */
+function handleWorldSettingChange() {
+  void import("./factions.js")
+    .then(({ TokenFactions }) => TokenFactions.updateAllTokens())
+    .catch((error) => logger.error("Failed to redraw the tokens after a setting change:", error));
+}
+
+/**
  * Register the world settings that control border rendering.
  * @returns {void}
  */
@@ -143,6 +166,7 @@ function registerWorldSettings() {
       config: true,
       type: definition.type,
       default: definition.default,
+      onChange: handleWorldSettingChange,
       ...(definition.choices ? { choices: definition.choices } : {}),
       ...(definition.range ? { range: definition.range } : {}),
     });

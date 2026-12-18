@@ -4,32 +4,30 @@ Notable changes to this module are recorded here. Entries are curated by maintai
 
 ## [Unreleased]
 
-### Changed
-
-- Remote calls rely only on Foundry 14 native queries: the socketlib-style compatibility adapter, its tests and its migration guide were removed.
-- The token HUD button uses the ApplicationV2 action system and the custom border dialog uses `DialogV2`.
-- The faction border follows the shape of the token, and the hexagon border no longer changes the token shape.
-
-### Fixed
-
-- Tokens placed at the canvas origin keep their border, and a frame or fill opacity of zero is honored.
-- The hexagon border applies the configured border offset.
-- The module reads the Token class from `foundry.canvas.placeables` instead of the deprecated global.
-
-## [14.0.0] - 2026-12-17
+## [14.0.0] - 2026-12-18
 
 ### Added
 
 - Scene control button, `Ctrl+Shift+B` keybinding and the `setSceneTokensBorderFaction` and `toggleSceneTokensBorderFaction` API methods to toggle the faction border of every token of the active scene.
+- The client API reads and writes every module setting with `getSettings`, `getSetting`, `setSetting` and `setSettings`, validating the setting key, type, range, choices and hexadecimal colors before writing.
+- The client API reads and writes the custom border of a token with `getTokenCustomBorder` and `setTokenCustomBorder`, exposes the effective border state through `getTokenBorderStyle`, and reports the hidden token opacity through `hiddenTokenAlpha`.
 
 ### Changed
 
 - Manifest compatibility raised to Foundry Virtual Tabletop 14 (minimum, verified and maximum).
+- Remote calls rely only on Foundry 14 native queries: the socketlib-style compatibility adapter, its tests and its migration guide were removed.
+- The token HUD button uses the ApplicationV2 action system and the custom border dialog uses `DialogV2`.
+- The faction border follows the shape of the token, and the hexagon border no longer changes the token shape.
+- The faction border of a token hidden from the players is drawn at half opacity for the game master.
+- A changed world setting redraws the token borders through the Foundry 14 setting `onChange` callback instead of the retired `updateSetting` hook.
 
 ### Fixed
 
 - Faction borders follow the token visibility of the current user, so tokens hidden by fog of war, line of sight or the hidden state no longer show a border to players.
 - The border container is synchronized again when a token refreshes its state, and the settings color pickers are appended to the ApplicationV2 render element instead of failing on the raw element.
+- Tokens placed at the canvas origin keep their border, and a frame or fill opacity of zero is honored.
+- The hexagon border applies the configured border offset.
+- The module reads the Token class from `foundry.canvas.placeables` instead of the deprecated global.
 
 ## [13.0.0] - 2026-12-17
 

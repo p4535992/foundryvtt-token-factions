@@ -66,6 +66,11 @@ Token documents store their own overrides in module flags: `enableBorder`,
 `src/scripts/settings.js` reads the stored settings without caching them, so a
 settings change is visible on the next read.
 
+The client API exposes the same keys through `getSettings`, `getSetting`, `setSetting`
+and `setSettings`; see the [API reference](api/api.md). Every world setting registers
+the `onChange` callback that redraws the token borders, because Foundry 14 no longer
+emits the `updateSetting` hook.
+
 ## Configuration file map
 
 | Original Pin Cushion file                                                                             | Active file here   | Adaptation                                                                                                                        |

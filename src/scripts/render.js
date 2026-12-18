@@ -4,7 +4,7 @@
  */
 
 import { TokenFactions } from "./factions.js";
-import { DEFAULTS, MODULE_ID, MODULE_PATH } from "./constants.js";
+import { DEFAULTS, HIDDEN_TOKEN_ALPHA, MODULE_ID, MODULE_PATH } from "./constants.js";
 import { logger } from "./logger.js";
 import { ModuleSettings } from "./settings.js";
 
@@ -30,6 +30,7 @@ export async function initTexture() {
 
 /**
  * Draw the faction border of one token.
+ * A token hidden from the players keeps its border at half opacity, like the token itself.
  * @param {any} token - Token placeable that owns a faction container.
  * @returns {void}
  */
@@ -71,6 +72,7 @@ export function drawBorderFaction(token) {
   // Reset container position
   token.faction.container.position.set(0, 0);
   token.faction.container.visible = true;
+  token.faction.container.alpha = token.document?.hidden ? HIDDEN_TOKEN_ALPHA : 1;
 
   if (frameStyle === TokenFactions.TOKEN_FACTIONS_FRAME_STYLE.BELEVELED) {
     drawBeveledBorder(token, token.faction.container, borderColor);

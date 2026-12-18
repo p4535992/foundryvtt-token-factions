@@ -11,6 +11,8 @@ export const MODULE_TITLE = "Token Factions";
 export const MODULE_VERSION = "14.0.0";
 /** Base path for resources served by this module. */
 export const MODULE_PATH = `modules/${MODULE_ID}`;
+/** Opacity of the faction border of a token hidden from the players. */
+export const HIDDEN_TOKEN_ALPHA = 0.5;
 
 /**
  * Read the installed version, falling back to the authored module version.

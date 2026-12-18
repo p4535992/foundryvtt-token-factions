@@ -3,13 +3,13 @@
  * @module
  */
 
-/** @import { LifecycleStatus, ModuleStatus, SettingsView } from "./types.js" */
+/** @import { LifecycleStatus, ModuleStatus, SettingsView, TokenBorderStyle, TokenCustomBorder } from "./types.js" */
 
-import { FLAGS, getModuleVersion, MODULE_ID, MODULE_TITLE } from "./constants.js";
+import { FLAGS, getModuleVersion, HIDDEN_TOKEN_ALPHA, MODULE_ID, MODULE_TITLE } from "./constants.js";
 import { logger } from "./logger.js";
 import { isStringEquals } from "./lib/lib.js";
-import { colorBorderFaction } from "./render.js";
-import { ModuleSettings } from "./settings.js";
+import { colorBorderFaction, getBaseOpacity, getFrameOpacity } from "./render.js";
+import { ModuleSettings, SETTING_KEYS, WORLD_SETTINGS, getSettingDefinition } from "./settings.js";
 import { moduleSocket } from "./socket/module-socket.js";
 
 /**
@@ -105,6 +105,14 @@ export class ModuleApi {
   }
 
   /**
+   * Opacity of the faction border of a token hidden from the players.
+   * @returns {number}
+   */
+  get hiddenTokenAlpha() {
+    return HIDDEN_TOKEN_ALPHA;
+  }
+
+  /**
    * Read serializable diagnostics for this client.
    * @returns {ModuleStatus}
    */
@@ -141,6 +149,64 @@ export class ModuleApi {
    */
   openSettings() {
     return this.open();
+  }
+
+  /**
+   * Read every persisted setting of this client.
+   * @returns {Record<string, any>} Setting values keyed by persisted setting key.
+   */
+  getSettings() {
+    const values = {};
+    for (const definition of WORLD_SETTINGS) {
+      values[definition.key] = game.settings.get(MODULE_ID, definition.key);
+    }
+    values[SETTING_KEYS.debug] = game.settings.get(MODULE_ID, SETTING_KEYS.debug);
+    return values;
+  }
+
+  /**
+   * Read one persisted setting of this client.
+   * @param {string} key - Persisted setting key.
+   * @returns {any} Stored setting value.
+   */
+  getSetting(key) {
+    validateSettingKey(key);
+    return game.settings.get(MODULE_ID, key);
+  }
+
+  /**
+   * Write one persisted setting, redrawing the token borders through the setting onChange callback.
+   * @param {string} key - Persisted setting key.
+   * @param {any} value - Value accepted by the setting type, range and choices.
+   * @returns {Promise<void>}
+   */
+  async setSetting(key, value) {
+    validateSettingValue(key, value);
+    try {
+      await game.settings.set(MODULE_ID, key, value);
+      logger.debug("Setting '%s' set to %s", key, value);
+    } catch (error) {
+      logger.error("Failed to update the setting '%s':", key, error);
+      throw error;
+    }
+  }
+
+  /**
+   * Write several persisted settings, validating every entry before the first write.
+   * @param {Record<string, any>} changes - Values keyed by persisted setting key.
+   * @returns {Promise<void>}
+   */
+  async setSettings(changes) {
+    if (!changes || typeof changes !== "object" || Array.isArray(changes)) {
+      throw new TypeError("changes must be an object keyed by setting key");
+    }
+    const entries = Object.entries(changes);
+    for (const [key, value] of entries) {
+      validateSettingValue(key, value);
+    }
+    for (const [key, value] of entries) {
+      await this.setSetting(key, value);
+    }
   }
 
   /**
@@ -238,6 +304,90 @@ export class ModuleApi {
       };
     } catch (error) {
       logger.error("Error retrieving the faction border colors of token '%s':", tokenIdOrName, error);
+      return undefined;
+    }
+  }
+
+  /**
+   * Read the custom border values stored on a token.
+   * @param {string} tokenIdOrName - Token identifier or token name.
+   * @returns {Promise<TokenCustomBorder | undefined>} Stored values, or undefined for an unknown token.
+   */
+  async getTokenCustomBorder(tokenIdOrName) {
+    validateTokenId(tokenIdOrName);
+    const token = findToken(tokenIdOrName);
+    if (!token) {
+      warnMissingToken(tokenIdOrName);
+      return undefined;
+    }
+    try {
+      return {
+        customBorder: Boolean(token.getFactionCustomBorder()),
+        colorInt: token.getFactionCustomColorInt() ?? null,
+        colorExt: token.getFactionCustomColorExt() ?? null,
+        frameOpacity: token.getFactionCustomFrameOpacity() ?? null,
+        baseOpacity: token.getFactionCustomBaseOpacity() ?? null,
+      };
+    } catch (error) {
+      logger.error("Failed to read the custom border of token '%s':", tokenIdOrName, error);
+      return undefined;
+    }
+  }
+
+  /**
+   * Write the custom border values of a token. A null value removes the stored override.
+   * @param {string} tokenIdOrName - Token identifier or token name.
+   * @param {{customBorder?: boolean | null, colorInt?: string | null, colorExt?: string | null, frameOpacity?: number | null, baseOpacity?: number | null}} options - Values to store.
+   * @returns {Promise<void>}
+   */
+  async setTokenCustomBorder(tokenIdOrName, options) {
+    validateTokenId(tokenIdOrName);
+    const flags = validateCustomBorderOptions(options);
+    const token = findToken(tokenIdOrName);
+    if (!token) {
+      warnMissingToken(tokenIdOrName);
+      return;
+    }
+    try {
+      for (const [flag, value] of Object.entries(flags)) {
+        if (value === null) {
+          await token.document.unsetFlag(MODULE_ID, flag);
+        } else {
+          await token.document.setFlag(MODULE_ID, flag, value);
+        }
+      }
+      logger.debug("Updated the custom border of token: %s", token.name);
+    } catch (error) {
+      logger.error("Failed to update the custom border of token '%s':", tokenIdOrName, error);
+      throw error;
+    }
+  }
+
+  /**
+   * Read the effective border style of a token, including the opacity used for hidden tokens.
+   * @param {string} tokenIdOrName - Token identifier or token name.
+   * @returns {Promise<TokenBorderStyle | undefined>} Effective values, or undefined for an unknown token.
+   */
+  async getTokenBorderStyle(tokenIdOrName) {
+    validateTokenId(tokenIdOrName);
+    const token = findToken(tokenIdOrName);
+    if (!token) {
+      warnMissingToken(tokenIdOrName);
+      return undefined;
+    }
+    try {
+      const hidden = Boolean(token.document?.hidden);
+      return {
+        enabled: await this.isTokenBorderEnabled(tokenIdOrName),
+        hidden,
+        alpha: hidden ? HIDDEN_TOKEN_ALPHA : 1,
+        frameOpacity: getFrameOpacity(token),
+        baseOpacity: getBaseOpacity(token),
+        customBorder: Boolean(token.getFactionCustomBorder()),
+        colors: await this.getTokenBorderFactionColor(tokenIdOrName),
+      };
+    } catch (error) {
+      logger.error("Failed to read the border style of token '%s':", tokenIdOrName, error);
       return undefined;
     }
   }
@@ -371,4 +521,142 @@ function warnMissingToken(tokenIdOrName) {
   const message = `No token found with reference '${tokenIdOrName}'.`;
   logger.warn("%s", message);
   ui.notifications?.warn(message);
+}
+
+/** Custom border options accepted by setTokenCustomBorder, mapped to their document flags. */
+const CUSTOM_BORDER_FLAGS = Object.freeze({
+  customBorder: FLAGS.FACTION_CUSTOM_BORDER,
+  colorInt: FLAGS.FACTION_CUSTOM_COLOR_INT,
+  colorExt: FLAGS.FACTION_CUSTOM_COLOR_EXT,
+  frameOpacity: FLAGS.FACTION_CUSTOM_FRAME_OPACITY,
+  baseOpacity: FLAGS.FACTION_CUSTOM_BASE_OPACITY,
+});
+
+/** Hexadecimal color accepted by the color settings and the custom border options. */
+const COLOR_PATTERN = /^#(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i;
+
+/**
+ * Reject a setting key that the module does not register.
+ * @param {string} key - Persisted setting key.
+ * @returns {void}
+ */
+function validateSettingKey(key) {
+  if (typeof key !== "string" || key.trim() === "") {
+    throw new TypeError("The setting key must be a non-empty string");
+  }
+  if (!getSettingDefinition(key)) {
+    throw new Error(`Unknown setting '${key}'`);
+  }
+}
+
+/**
+ * Reject a setting value that the registered type, range or choices do not accept.
+ * @param {string} key - Persisted setting key.
+ * @param {any} value - Candidate value.
+ * @returns {void}
+ */
+function validateSettingValue(key, value) {
+  validateSettingKey(key);
+  const definition = getSettingDefinition(key);
+  if (definition.type === Boolean) {
+    if (typeof value !== "boolean") {
+      throw new TypeError(`The setting '${key}' must be a boolean`);
+    }
+    return;
+  }
+  if (definition.type === Number) {
+    validateNumber(value, `The setting '${key}'`);
+    if (definition.range && (value < definition.range.min || value > definition.range.max)) {
+      throw new RangeError(`The setting '${key}' must be between ${definition.range.min} and ${definition.range.max}`);
+    }
+    return;
+  }
+  if (typeof value !== "string") {
+    throw new TypeError(`The setting '${key}' must be a string`);
+  }
+  if (definition.choices && !Object.hasOwn(definition.choices, value)) {
+    throw new RangeError(`The setting '${key}' must be one of: ${Object.keys(definition.choices).join(", ")}`);
+  }
+  if (isColorSetting(key)) {
+    validateColor(value, `The setting '${key}'`);
+  }
+}
+
+/**
+ * Check whether a setting stores a hexadecimal color.
+ * @param {string} key - Persisted setting key.
+ * @returns {boolean}
+ */
+function isColorSetting(key) {
+  return /Color(?:Ex)?$/.test(key);
+}
+
+/**
+ * Reject a value that is not a finite number.
+ * @param {any} value - Candidate value.
+ * @param {string} label - Subject used in the error message.
+ * @returns {void}
+ */
+function validateNumber(value, label) {
+  if (typeof value !== "number" || !Number.isFinite(value)) {
+    throw new TypeError(`${label} must be a number`);
+  }
+}
+
+/**
+ * Reject a value that is not a hexadecimal color.
+ * @param {any} value - Candidate value.
+ * @param {string} label - Subject used in the error message.
+ * @returns {void}
+ */
+function validateColor(value, label) {
+  if (typeof value !== "string" || !COLOR_PATTERN.test(value)) {
+    throw new RangeError(`${label} must be a hexadecimal color such as #ff0000`);
+  }
+}
+
+/**
+ * Reject an opacity outside the inclusive range from 0 to 1.
+ * @param {any} value - Candidate value.
+ * @param {string} label - Subject used in the error message.
+ * @returns {void}
+ */
+function validateOpacity(value, label) {
+  validateNumber(value, label);
+  if (value < 0 || value > 1) {
+    throw new RangeError(`${label} must be between 0 and 1`);
+  }
+}
+
+/**
+ * Validate the custom border options and map them to their document flags.
+ * @param {any} options - Custom border values keyed by option name.
+ * @returns {Record<string, any>} Values keyed by document flag.
+ */
+function validateCustomBorderOptions(options) {
+  if (!options || typeof options !== "object" || Array.isArray(options)) {
+    throw new TypeError("options must be an object with custom border values");
+  }
+  const flags = {};
+  for (const [name, value] of Object.entries(options)) {
+    const flag = Object.hasOwn(CUSTOM_BORDER_FLAGS, name) ? CUSTOM_BORDER_FLAGS[name] : null;
+    if (!flag) {
+      throw new Error(`Unknown custom border option '${name}'`);
+    }
+    if (value === null) {
+      flags[flag] = null;
+      continue;
+    }
+    if (name === "customBorder") {
+      if (typeof value !== "boolean") {
+        throw new TypeError("The customBorder option must be a boolean");
+      }
+    } else if (name === "colorInt" || name === "colorExt") {
+      validateColor(value, `The ${name} option`);
+    } else {
+      validateOpacity(value, `The ${name} option`);
+    }
+    flags[flag] = value;
+  }
+  return flags;
 }

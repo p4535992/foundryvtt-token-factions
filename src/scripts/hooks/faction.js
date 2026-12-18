@@ -5,7 +5,7 @@
 
 import { handleRenderSettingsConfig } from "../config-settings.js";
 import { renderTokenConfig } from "../config-token.js";
-import { MODULE_ID, translationKey } from "../constants.js";
+import { translationKey } from "../constants.js";
 import { handleRenderHUD } from "../hud.js";
 import { logger } from "../logger.js";
 import { TokenFactions } from "../factions.js";
@@ -23,18 +23,6 @@ function shouldUpdateToken(data) {
     foundry.utils.hasProperty(data, "height") ||
     foundry.utils.hasProperty(data, "width")
   );
-}
-
-/**
- * Redraw every token after one of the module settings changed.
- * @param {any} setting - Setting descriptor received from the updateSetting hook.
- * @returns {void}
- */
-function handleUpdateSetting(setting) {
-  if (setting.key.startsWith(MODULE_ID)) {
-    logger.debug("Faction settings changed. Key: %s to %s", setting.key, setting.value);
-    TokenFactions.updateAllTokens();
-  }
 }
 
 /**
@@ -134,7 +122,6 @@ export function registerFactionHooks() {
   registered = true;
 
   Hooks.on("renderSettingsConfig", handleRenderSettingsConfig);
-  Hooks.on("updateSetting", handleUpdateSetting);
   Hooks.on("renderTokenConfig", renderTokenConfig);
   Hooks.on("canvasReady", (canvasObject) => TokenFactions.setupTokens(canvasObject));
   Hooks.on("createToken", handleCreateToken);

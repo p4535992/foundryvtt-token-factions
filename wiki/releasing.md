@@ -16,7 +16,7 @@ Keep src/module.json, package.json, and literal MODULE_VERSION in src/scripts/co
 - Describe a meaningful change included in this release.
 ```
 
-Replace YYYY-MM-DD with the intended release date. Keep the Unreleased heading for future work. The initial 14.0.0 entry is dated 2026-11-19; subsequent releases need their own curated version section. Preparing a version without its own valid, nonempty section fails clearly.
+Replace YYYY-MM-DD with the intended release date. Keep the Unreleased heading for future work. The 14.0.0 entry is dated 2026-12-18; subsequent releases need their own curated version section. Preparing a version without its own valid, nonempty section fails clearly.
 
 Use only the relevant categories: Added, Changed, Deprecated, Removed, Fixed, and Security. Omit empty categories. Each included category needs an actual list item; TODO, TBD, and empty placeholders are rejected. A prerelease such as 14.0.1-rc.1 needs its own `[14.0.1-rc.1]` entry; it does not borrow the final version's entry. The source identity files keep their own synchronized versions.
 
@@ -67,7 +67,7 @@ A prerelease such as 14.0.1-rc.1 uses its own attached manifest URL as the `mani
 2. Open **Actions → Create Release → Run workflow**, select the source branch, choose `stable`, and enter `14.1.1` in the required `version` field (without a `v`).
 3. Run the workflow. It validates the requested version and selected commit, runs the project checks, builds in isolated staging, verifies the archive, creates the exact tag, uploads both release assets, and publishes the completed release last.
 
-The stable channel rejects prerelease suffixes and rejects publishing a version older than or equal to the latest stable release.
+The stable channel rejects prerelease suffixes and rejects publishing a version older than or equal to the latest stable release. Historical `v`-prefixed tags are compared without the prefix, so the legacy `v14.0.0` release counts as 14.0.0.
 
 ## Create a prerelease
 

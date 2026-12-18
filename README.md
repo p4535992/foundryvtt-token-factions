@@ -117,6 +117,10 @@ Setting this value to anything lower than 1 will allow the map background to be 
 
 Setting this value to anything lower than 1 will allow the map background or token to be seen through the frame. Setting this value to 0 will disable drawing the frame entirely.
 
+### Hidden Tokens
+
+A token hidden from the players shows no faction border to them. The game master still sees the border, drawn at half opacity like the hidden token itself.
+
 ### Enable/Disable the faction on the single token on the canvas
 
 - Left click: You can enable/disable the faction style for single token with a new hud button
@@ -177,6 +181,64 @@ Store the `enableBorder` flag on every token of the active scene and resolve wit
 ## async game.modules.get('token-factions').api.toggleSceneTokensBorderFaction() ⇒ <code>Promise&lt;boolean&gt;</code>
 
 Disable the scene borders when at least one token of the scene draws its border and enable them otherwise. Resolve with the applied state. The token scene control button and the `Ctrl+Shift+B` keybinding reserved to game masters run the same action.
+
+## game.modules.get('token-factions').api.getSettings() ⇒ <code>Record&lt;string, any&gt;</code>
+
+Read every persisted setting of this client, keyed by the persisted setting key.
+
+## game.modules.get('token-factions').api.getSetting(key) ⇒ <code>any</code>
+
+Read one persisted setting. An empty key throws a `TypeError`; an unregistered key throws an `Error`.
+
+| Param | Type                | Description               |
+| ----- | ------------------- | ------------------------- |
+| key   | <code>string</code> | The persisted setting key |
+
+## async game.modules.get('token-factions').api.setSetting(key, value) ⇒ <code>Promise&lt;void&gt;</code>
+
+Validate and write one persisted setting. The value is checked against the registered type, range, choices and hexadecimal color format; a wrong type throws a `TypeError` and an invalid range, choice or color throws a `RangeError`. The token borders are redrawn by the setting `onChange` callback.
+
+| Param | Type                | Description                                               |
+| ----- | ------------------- | --------------------------------------------------------- |
+| key   | <code>string</code> | The persisted setting key                                 |
+| value | <code>any</code>    | The value accepted by the setting type, range and choices |
+
+## async game.modules.get('token-factions').api.setSettings(changes) ⇒ <code>Promise&lt;void&gt;</code>
+
+Validate every entry before the first write, then write the given settings. An invalid entry leaves the stored settings unchanged.
+
+| Param   | Type                                   | Description                           |
+| ------- | -------------------------------------- | ------------------------------------- |
+| changes | <code>Record&lt;string, any&gt;</code> | Values keyed by persisted setting key |
+
+## async game.modules.get('token-factions').api.getTokenCustomBorder(tokenIdOrName) ⇒ <code>Promise&lt;TokenCustomBorder | undefined&gt;</code>
+
+Read the custom border values stored on a token. A value the token does not override is `null`.
+
+| Param         | Type                | Description                     |
+| ------------- | ------------------- | ------------------------------- |
+| tokenIdOrName | <code>string</code> | The token id or name (if found) |
+
+## async game.modules.get('token-factions').api.setTokenCustomBorder(tokenIdOrName, options) ⇒ <code>Promise&lt;void&gt;</code>
+
+Write the custom border values of a token. A `null` value removes the stored override.
+
+| Param         | Type                | Description                                                              |
+| ------------- | ------------------- | ------------------------------------------------------------------------ |
+| tokenIdOrName | <code>string</code> | The token id or name (if found)                                          |
+| options       | <code>object</code> | `customBorder`, `colorInt`, `colorExt`, `frameOpacity` and `baseOpacity` |
+
+## async game.modules.get('token-factions').api.getTokenBorderStyle(tokenIdOrName) ⇒ <code>Promise&lt;TokenBorderStyle | undefined&gt;</code>
+
+Read the effective border state of a token: `enabled`, `hidden`, `alpha`, `frameOpacity`, `baseOpacity`, `customBorder` and `colors`. The `alpha` is `0.5` for a token hidden from the players and `1` otherwise.
+
+| Param         | Type                | Description                     |
+| ------------- | ------------------- | ------------------------------- |
+| tokenIdOrName | <code>string</code> | The token id or name (if found) |
+
+## game.modules.get('token-factions').api.hiddenTokenAlpha ⇒ <code>number</code>
+
+Read-only opacity applied to the border of a token hidden from the players.
 
 # Build
 

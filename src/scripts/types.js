@@ -156,6 +156,28 @@
  */
 
 /**
+ * Custom border values stored on a token document.
+ * @typedef {object} TokenCustomBorder
+ * @property {boolean} customBorder - Whether the token uses custom border colors and opacities.
+ * @property {string | null} colorInt - Inner color, or null when the token has no override.
+ * @property {string | null} colorExt - Outer color, or null when the token has no override.
+ * @property {number | null} frameOpacity - Frame opacity, or null when the token has no override.
+ * @property {number | null} baseOpacity - Fill opacity, or null when the token has no override.
+ */
+
+/**
+ * Effective rendering state of the faction border of a token.
+ * @typedef {object} TokenBorderStyle
+ * @property {boolean} enabled - Whether the token draws its border unless another rule hides it.
+ * @property {boolean} hidden - Whether the token is hidden from the players.
+ * @property {number} alpha - Opacity of the border container: 0.5 when hidden, 1 otherwise.
+ * @property {number} frameOpacity - Effective opacity of the frame.
+ * @property {number} baseOpacity - Effective opacity of the fill.
+ * @property {boolean} customBorder - Whether the token uses custom border colors and opacities.
+ * @property {import("./models.js").FactionBorderGraphics | undefined} colors - Effective inner and outer colors.
+ */
+
+/**
  * Data consumed by the token configuration tab template.
  * @typedef {object} TokenConfigContext
  * @property {string} moduleId - Module identifier used by the flag paths.

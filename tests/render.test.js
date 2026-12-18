@@ -335,6 +335,7 @@ test("a token placed at the canvas origin still receives its border", (t) => {
   drawBorderFaction(token);
 
   assert.equal(token.faction.container.visible, true);
+  assert.equal(token.faction.container.alpha, 1);
   assert.equal(token.faction.container.children.length, 1);
   assert.equal(token.faction.container.position.x, 0);
   assert.equal(token.faction.container.position.y, 0);
@@ -348,6 +349,26 @@ test("a hidden token does not receive a border", (t) => {
   drawBorderFaction(token);
   assert.equal(token.faction.container.visible, false);
   assert.equal(token.faction.container.children.length, 0);
+});
+
+test("a token hidden from the players draws its border at half opacity for the game master", (t) => {
+  installEnvironment(t);
+  const token = createToken({
+    document: {
+      name: "Token",
+      x: 0,
+      y: 0,
+      disposition: 1,
+      hidden: true,
+      texture: { scaleX: 1, scaleY: 1 },
+    },
+  });
+
+  drawBorderFaction(token);
+
+  assert.equal(token.faction.container.visible, true);
+  assert.equal(token.faction.container.alpha, 0.5);
+  assert.equal(token.faction.container.children.length, 1);
 });
 
 test("the border shape follows the shape of the token", (t) => {
