@@ -8,6 +8,18 @@ import { logger } from "./logger.js";
 import { drawBorderFaction, isTokenVisible } from "./render.js";
 
 /**
+ * Resolve the Token placeable class of the running Foundry version.
+ * @returns {Function | undefined}
+ */
+function getTokenClass() {
+  const tokenClass = globalThis.foundry?.canvas?.placeables?.Token;
+  if (typeof tokenClass === "function") {
+    return tokenClass;
+  }
+  return globalThis.Token;
+}
+
+/**
  * Border container attached to a token placeable.
  */
 export class TokenFaction {
@@ -38,7 +50,8 @@ export class TokenFaction {
       return;
     }
 
-    if (typeof globalThis.Token === "function" && !(this.token instanceof globalThis.Token)) {
+    const TokenClass = getTokenClass();
+    if (typeof TokenClass === "function" && !(this.token instanceof TokenClass)) {
       logger.warn("Token is not a Token instance");
       return;
     }
@@ -66,6 +79,8 @@ export class TokenFaction {
   createTokenContainer() {
     const container = new PIXI.Container();
     container.name = MODULE_ID;
+    // The native token border uses -1, so the faction border stays above it in the sorted children.
+    container.zIndex = 0;
     return container;
   }
 

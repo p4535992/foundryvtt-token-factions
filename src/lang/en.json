@@ -165,7 +165,8 @@
     "label": {
       "chooseCustomColorToken": "Choose toogle border faction color",
       "applyCustomColor": "Apply custom color",
-      "doNothing": "Do nothing"
+      "doNothing": "Do nothing",
+      "toggleBorderFaction": "Toggle faction border"
     },
     "controls": {
       "toggleSceneBorders": "Toggle faction borders of this scene"

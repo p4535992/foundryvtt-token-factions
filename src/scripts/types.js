@@ -65,16 +65,6 @@
  */
 
 /**
- * Receive positional arguments on the compatibility adapter.
- * @typedef {(this: {socketdata: {userId: string}}, ...args: JsonValue[]) => JsonValue | void | Promise<JsonValue | void>} CompatHandler - Invoke a positional handler with the authenticated sender ID.
- */
-
-/**
- * Observer for a failed compatibility broadcast.
- * @typedef {{method: string, action: string, userId?: string}} BroadcastContext
- */
-
-/**
  * Public operations of the rendered settings window.
  * @typedef {object} SettingsView
  * @property {string} id - Application identifier.
@@ -135,11 +125,6 @@
 /**
  * Registry entry retained to verify ownership at removal.
  * @typedef {{name: string, handler: QueryHandler, authorize: Authorize, receiver: QueryHandler, registry: Record<string, unknown>, descriptor?: PropertyDescriptor}} QueryRegistration
- */
-
-/**
- * Association between a positional handler and its native receiver.
- * @typedef {{name: string, action: string, handler: CompatHandler, receiver: QueryHandler}} CompatRegistration
  */
 
 /**

@@ -6,7 +6,6 @@
 /** @import { Authorize, JsonPayload, JsonValue, PreparedQuery, QueryContext, QueryGame, QueryHandler, QueryOptions, QueryRegistration, QueryResult, QueryUser, SocketEnvironment, TransportUser, UserResults } from "../types.js" */
 
 import { MODULE_ID } from "../constants.js";
-import { SocketlibProxy } from "./socketlib-proxy.js";
 
 const MAX_TIMEOUT = 2_147_483_647;
 /**
@@ -105,7 +104,6 @@ export class ModuleSocket {
   #getUserClass;
   #timeout;
   #active = false;
-  #compat;
   #registrations = new Map();
 
   /**
@@ -146,14 +144,6 @@ export class ModuleSocket {
    */
   get active() {
     return this.#active;
-  }
-
-  /**
-   * Access the cached positional compatibility adapter.
-   * @returns {SocketlibProxy}
-   */
-  get compat() {
-    return (this.#compat ??= new SocketlibProxy(this, { getGame: this.#getGame }));
   }
 
   /**
@@ -242,11 +232,10 @@ export class ModuleSocket {
   }
 
   /**
-   * Release the adapter and the registrations owned by this service.
+   * Release the registrations owned by this service.
    * @returns {void}
    */
   dispose() {
-    this.#compat?.dispose();
     this.deactivate();
     for (const action of this.#registrations.keys()) this.unregister(action);
   }

@@ -18,13 +18,14 @@ let bevelTexture = null;
  * @returns {Promise<void>}
  */
 export async function initTexture() {
-  if (typeof globalThis.loadTexture !== "function") {
+  const loadTexture = globalThis.foundry?.canvas?.loadTexture ?? globalThis.loadTexture;
+  if (typeof loadTexture !== "function") {
     logger.debug("Texture loading is unavailable in this environment.");
     return;
   }
 
-  bevelGradient = await globalThis.loadTexture(`${MODULE_PATH}/assets/bevel-gradient.jpg`);
-  bevelTexture = await globalThis.loadTexture(`${MODULE_PATH}/assets/bevel-texture.png`);
+  bevelGradient = await loadTexture(`${MODULE_PATH}/assets/bevel-gradient.jpg`);
+  bevelTexture = await loadTexture(`${MODULE_PATH}/assets/bevel-texture.png`);
 }
 
 /**
@@ -40,11 +41,6 @@ export function drawBorderFaction(token) {
 
   if (!token.faction) {
     logger.debug("Token faction is not initialized");
-    return;
-  }
-
-  if (token.x === 0 && token.y === 0 && token.document.x === 0 && token.document.y === 0) {
-    logger.debug("Token position is invalid");
     return;
   }
 
@@ -70,7 +66,7 @@ export function drawBorderFaction(token) {
 
   const frameStyle = ModuleSettings.getFrameStyle();
 
-  logger.debug("Drawing border for token %s. Style: %s, Color: %d", token.document.name, frameStyle, borderColor.INT);
+  logger.debug("Drawing border for token %s. Style: %s", token.document.name, frameStyle);
 
   // Reset container position
   token.faction.container.position.set(0, 0);
@@ -270,13 +266,64 @@ export function drawBorder(token, container, borderColor) {
 
   graphics.alpha = frameOpacity;
 
-  if (ModuleSettings.getCircleBorders()) {
+  const shape = resolveBorderShape(token);
+
+  if (shape === "circle") {
     drawCircleBorder(token, borderColor, graphics, isFilled, tokenBorderWidth, borderOffset, borderScale, baseOpacity);
-  } else if (isHexGrid()) {
+  } else if (shape === "hex") {
     drawHexBorder(token, borderColor, graphics, isFilled, tokenBorderWidth, borderOffset, borderScale, baseOpacity);
   } else {
     drawSquareBorder(token, borderColor, graphics, isFilled, tokenBorderWidth, borderOffset, borderScale, baseOpacity);
   }
+}
+
+/**
+ * Resolve the border geometry from the shape of the token itself.
+ * @param {any} token - Token placeable to inspect.
+ * @returns {"circle" | "hex" | "square"} Border geometry to draw.
+ */
+export function resolveBorderShape(token) {
+  if (ModuleSettings.getCircleBorders()) {
+    return "circle";
+  }
+
+  const shape = token?.shape;
+
+  if (isCircleShape(shape)) {
+    return "circle";
+  }
+
+  if (isPolygonShape(shape)) {
+    return shape.points.length > 8 ? "hex" : "square";
+  }
+
+  if (shape) {
+    return "square";
+  }
+
+  return isHexGrid() ? "hex" : "square";
+}
+
+/**
+ * Check whether a token shape is a circle or an ellipse.
+ * @param {any} shape - Shape of the token.
+ * @returns {boolean}
+ */
+function isCircleShape(shape) {
+  const pixi = globalThis.PIXI;
+  if (!shape || !pixi) {
+    return false;
+  }
+  return Boolean((pixi.Circle && shape instanceof pixi.Circle) || (pixi.Ellipse && shape instanceof pixi.Ellipse));
+}
+
+/**
+ * Check whether a token shape is a polygon with point coordinates.
+ * @param {any} shape - Shape of the token.
+ * @returns {boolean}
+ */
+function isPolygonShape(shape) {
+  return Boolean(shape?.points) && (Array.isArray(shape.points) || ArrayBuffer.isView(shape.points));
 }
 
 /**
@@ -309,7 +356,7 @@ export function getBorderScale() {
  * @returns {number} Frame opacity between 0 and 1.
  */
 export function getFrameOpacity(token) {
-  const frameOpacity = ModuleSettings.getFrameOpacity() || 0.5;
+  const frameOpacity = ModuleSettings.getFrameOpacity() ?? 0.5;
   const isBorderCustom = token.getFactionCustomBorder() || false;
 
   if (isBorderCustom) {
@@ -325,7 +372,7 @@ export function getFrameOpacity(token) {
  * @returns {number} Fill opacity between 0 and 1.
  */
 export function getBaseOpacity(token) {
-  const baseOpacity = ModuleSettings.getBaseOpacity() || 0.5;
+  const baseOpacity = ModuleSettings.getBaseOpacity() ?? 0.5;
   const isBorderCustom = token.getFactionCustomBorder() || false;
 
   if (isBorderCustom) {
@@ -437,7 +484,7 @@ export function drawCircleBorder(
  * @param {any} graphics - Graphics object that receives the shapes.
  * @param {boolean} fillTexture - Whether the border area is filled.
  * @param {number} tokenBorderWidth - Configured border width.
- * @param {number} borderOffset - Unused parameter kept for signature parity.
+ * @param {number} borderOffset - Inward offset of the border in pixels.
  * @param {number} borderScale - Scale factor applied to the border width.
  * @param {number} baseOpacity - Fill opacity.
  * @returns {void}
@@ -452,18 +499,11 @@ export function drawHexBorder(
   borderScale,
   baseOpacity,
 ) {
-  const { textureScaleX, textureScaleY } = getTextureScale(token);
-  const { offsetX, offsetY } = getScaledOffsets(token, textureScaleX, textureScaleY);
-
-  const polygon = token.shape;
+  const polygon = getBorderPolygon(token, borderOffset);
   if (!polygon) {
     logger.warn("Token shape is not defined for token %s", token.document.name);
     return;
   }
-
-  polygon.points = polygon.points.map((coord, index) =>
-    index % 2 === 0 ? coord * textureScaleX + offsetX : coord * textureScaleY + offsetY,
-  );
 
   if (fillTexture) {
     graphics
@@ -492,6 +532,63 @@ export function drawHexBorder(
   graphics.lineStyle(tokenBorderWidth * borderScale, borderColor.EX, 0.8).drawPolygon(polygon);
 
   graphics.lineStyle((tokenBorderWidth * borderScale) / 2, borderColor.INT, 1.0).drawPolygon(polygon);
+}
+
+/**
+ * Build a border polygon from the shape of a token without changing that shape.
+ * @param {any} token - Token placeable being drawn.
+ * @param {number} borderOffset - Inward offset of the border in pixels.
+ * @returns {any | null} New polygon in token coordinates, or null when the token has no polygon shape.
+ */
+function getBorderPolygon(token, borderOffset) {
+  const shape = token.shape;
+  if (!isPolygonShape(shape)) {
+    return null;
+  }
+
+  const { textureScaleX, textureScaleY } = getTextureScale(token);
+  const { offsetX, offsetY } = getScaledOffsets(token, textureScaleX, textureScaleY);
+  const points = Array.from(shape.points, (coord, index) =>
+    index % 2 === 0 ? coord * textureScaleX + offsetX : coord * textureScaleY + offsetY,
+  );
+
+  if (borderOffset) {
+    offsetPolygon(points, borderOffset);
+  }
+
+  return new PIXI.Polygon(points);
+}
+
+/**
+ * Move the points of a polygon toward its centroid.
+ * @param {number[]} points - Flat list of x and y coordinates to change in place.
+ * @param {number} borderOffset - Inward offset in pixels; negative values move the points outward.
+ * @returns {void}
+ */
+function offsetPolygon(points, borderOffset) {
+  const count = points.length / 2;
+  let centerX = 0;
+  let centerY = 0;
+
+  for (let index = 0; index < points.length; index += 2) {
+    centerX += points[index];
+    centerY += points[index + 1];
+  }
+
+  centerX /= count;
+  centerY /= count;
+
+  for (let index = 0; index < points.length; index += 2) {
+    const deltaX = centerX - points[index];
+    const deltaY = centerY - points[index + 1];
+    const length = Math.hypot(deltaX, deltaY);
+    if (length === 0) {
+      continue;
+    }
+    const step = Math.min(Math.abs(borderOffset), length) * Math.sign(borderOffset);
+    points[index] += (deltaX / length) * step;
+    points[index + 1] += (deltaY / length) * step;
+  }
 }
 
 /**

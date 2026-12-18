@@ -4,6 +4,18 @@ Notable changes to this module are recorded here. Entries are curated by maintai
 
 ## [Unreleased]
 
+### Changed
+
+- Remote calls rely only on Foundry 14 native queries: the socketlib-style compatibility adapter, its tests and its migration guide were removed.
+- The token HUD button uses the ApplicationV2 action system and the custom border dialog uses `DialogV2`.
+- The faction border follows the shape of the token, and the hexagon border no longer changes the token shape.
+
+### Fixed
+
+- Tokens placed at the canvas origin keep their border, and a frame or fill opacity of zero is honored.
+- The hexagon border applies the configured border offset.
+- The module reads the Token class from `foundry.canvas.placeables` instead of the deprecated global.
+
 ## [14.0.0] - 2026-12-17
 
 ### Added

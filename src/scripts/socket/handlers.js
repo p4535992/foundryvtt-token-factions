@@ -1,5 +1,5 @@
 /**
- * Register built-in native and positional query actions.
+ * Register built-in native query actions.
  * @module
  */
 
@@ -26,10 +26,9 @@ function allowActiveUser(user) {
 }
 
 /**
- * Register native and positional actions on this client during init.
+ * Register native actions on this client during init.
  * @returns {void}
  */
 export function registerSocketHandlers() {
   moduleSocket.register("getStatus", getStatus, { authorize: allowActiveUser });
-  moduleSocket.compat.register("getStatus", getStatus, { authorize: allowActiveUser });
 }

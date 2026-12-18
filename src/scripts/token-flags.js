@@ -32,7 +32,7 @@ function setFactionFlag(token, flagKey, value) {
  * @returns {void}
  */
 export function initTokenFlags() {
-  const TokenClass = globalThis.Token;
+  const TokenClass = globalThis.foundry?.canvas?.placeables?.Token ?? globalThis.Token;
   if (typeof TokenClass !== "function") {
     logger.debug("Token class is unavailable; faction helpers were not installed.");
     return;

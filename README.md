@@ -41,7 +41,7 @@ To install this module manually:
 
 ### libWrapper
 
-This module uses the [libWrapper](https://github.com/ruipin/fvtt-lib-wrapper) library for wrapping core methods. It is a hard dependency and it is recommended for the best experience and compatibility with other modules.
+This module does not require [libWrapper](https://github.com/ruipin/fvtt-lib-wrapper). When that module is installed, wrapper registrations use it; otherwise the bundled fallback supports the basic wrappers.
 
 ## Configuration
 

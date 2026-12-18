@@ -144,7 +144,6 @@ src/
     socket/
       module-socket.js        ModuleSocket over native Foundry queries
       handlers.js             Named operations and authorization policies
-      socketlib-proxy.js      Optional instance-method compatibility adapter
     hooks/                    init, setup, and ready registration
     applications/
       module-settings.js      ModuleSettingsApplication
@@ -250,23 +249,6 @@ Register operations in `src/scripts/socket/handlers.js` using `register(action, 
 The service provides `executeAsUser`, `executeAsGM`, `executeForUsers`, `executeForEveryone`, and `executeForOthers`. Multi-user calls preserve core's `Map<User, PromiseSettledResult>`, including individual failures. A timeout ends the wait. The action may still complete, so avoid automatically retrying changes.
 
 See [runtime behavior](runtime.md) for exact signatures, result handling, authorization, lifecycle rules, and multiplayer smoke tests.
-
-### Socketlib-style instance methods
-
-Use the cached `SocketlibProxy` at **`game.modules.get(MODULE_ID).socket.compat`** after readiness, or through the canonical **`.api.socket.compat`** path:
-
-```js
-const api = game.modules.get(MODULE_ID).api;
-await api.whenReady;
-const socket = api.socket.compat;
-const status = await socket.executeAsGM("getStatus");
-```
-
-The included `getStatus` action is registered on both interfaces. The proxy accepts variadic arguments and a registered handler name or function reference. Its `executeAsGM` and `executeAsUser` calls await results, including `undefined`. Its `executeFor*` broadcasts resolve after initiating queries and report later failures separately. They do not return the native service's per-user result map. The final argument is always handler data, never native timeout options.
-
-This original adapter supports the documented socketlib instance methods. It adds no socketlib dependency, global, factory, readiness hook, wire protocol, or error-class emulation. The native `ModuleSocket` payload/options API remains unchanged. See the [socketlib migration guide](socketlib-migration.md) for registration, authorization, supported methods, and broadcast error reporting.
-
-Reserve the `compat-` and `compat_` action prefixes for the adapter. A registered authorization policy must return `true` explicitly. Handlers receive a frozen sender context, and cleanup removes only registrations the instance owns. Use `onError` to handle recipient failures reported after a broadcast has started.
 
 ### Optional libWrapper integration
 
