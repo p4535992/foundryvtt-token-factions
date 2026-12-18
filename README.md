@@ -12,8 +12,6 @@
 
 ![GitHub all releases](https://img.shields.io/github/downloads/p4535992/foundryvtt-token-factions/total?style=for-the-badge)
 
-[![Translation status](https://weblate.foundryvtt-hub.com/widgets/token-factions/-/287x66-black.png)](https://weblate.foundryvtt-hub.com/engage/token-factions/)
-
 ### If you want to buy me a coffee [![alt-text](https://img.shields.io/badge/-Patreon-%23ff424d?style=for-the-badge)](https://www.patreon.com/p4535992)
 
 This module will allow you to assign tokens to factions by using the token's disposition colors, the token actor's folder color, or defining your own custom replacement colors for token dispositions.
