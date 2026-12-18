@@ -71,6 +71,22 @@ and `setSettings`; see the [API reference](api/api.md). Every world setting regi
 the `onChange` callback that redraws the token borders, because Foundry 14 no longer
 emits the `updateSetting` hook.
 
+## Per-token border controls
+
+Three surfaces edit the per-token flags and read the same effective values through
+`getCustomBorderFormValues` in `src/scripts/token-border-form.js`:
+
+| Surface                         | Entry point                          | Notes                                                                                                                   |
+| ------------------------------- | ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------- |
+| Factions tab of the token sheet | `src/scripts/config-token.js`        | Injected into the ApplicationV2 token configuration form with the `tab` action of the `sheet` group                     |
+| Token HUD button                | `src/scripts/hud.js`                 | Left click toggles `enableBorder`, right click opens the custom border dialog; the state is exposed with `aria-pressed` |
+| Custom border dialog            | `src/scripts/hud.js` with `DialogV2` | Edits `customBorder`, the two colors and the two opacities of the controlled tokens                                     |
+
+A token without a custom override shows the colors and opacities its border is drawn
+with, and the custom fields stay disabled until `customBorder` is enabled. The color
+settings of the module receive one native color input beside the text input in
+`src/scripts/config-settings.js`, kept in sync with the text value.
+
 ## Configuration file map
 
 | Original Pin Cushion file                                                                             | Active file here   | Adaptation                                                                                                                        |

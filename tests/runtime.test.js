@@ -20,6 +20,7 @@ import {
 } from "../src/scripts/constants.js";
 import { WORLD_SETTINGS } from "../src/scripts/settings.js";
 import { moduleSocket } from "../src/scripts/socket/module-socket.js";
+import { getCustomBorderFormValues } from "../src/scripts/token-border-form.js";
 import { getLibWrapper, LibWrapperFallback } from "../src/scripts/lib/libwrapper-shim.js";
 import { configureLogging, reportError } from "../src/scripts/logger.js";
 
@@ -660,4 +661,65 @@ test("the public API reports the effective border style including the hidden tok
   assert.equal(hiddenStyle.colors.INT.value, "#112233");
 
   assert.equal(await api.getTokenBorderStyle("Missing"), undefined);
+});
+
+test("the token border form shows the effective values of the token", (t) => {
+  installApiEnvironment(t);
+
+  const token = createApiToken({ name: "Goblin", disposition: 1 }).token;
+  token.actor = null;
+  token.isOwner = true;
+  token.document.flags = { [MODULE_ID]: {} };
+
+  assert.deepEqual(getCustomBorderFormValues(token.document, token), {
+    enableBorder: true,
+    customBorder: false,
+    colorInt: "#43DFDF",
+    colorExt: "#000000",
+    frameOpacity: 1,
+    baseOpacity: 0.5,
+  });
+
+  const custom = createApiToken({
+    name: "Goblin",
+    disposition: 1,
+    flags: {
+      enableBorder: false,
+      customBorder: true,
+      customColorInt: "#112233",
+      customColorExt: "#445566",
+      customFrameOpacity: 0.4,
+      customBaseOpacity: 0.2,
+    },
+  }).token;
+  custom.actor = null;
+  custom.isOwner = true;
+  custom.document.flags = {
+    [MODULE_ID]: {
+      enableBorder: false,
+      customBorder: true,
+      customColorInt: "#112233",
+      customColorExt: "#445566",
+      customFrameOpacity: 0.4,
+      customBaseOpacity: 0.2,
+    },
+  };
+
+  assert.deepEqual(getCustomBorderFormValues(custom.document, custom), {
+    enableBorder: false,
+    customBorder: true,
+    colorInt: "#112233",
+    colorExt: "#445566",
+    frameOpacity: 0.4,
+    baseOpacity: 0.2,
+  });
+
+  assert.deepEqual(getCustomBorderFormValues({ flags: {} }, null), {
+    enableBorder: true,
+    customBorder: false,
+    colorInt: "#E72124",
+    colorExt: "#000000",
+    frameOpacity: 1,
+    baseOpacity: 0.5,
+  });
 });

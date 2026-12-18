@@ -20,6 +20,11 @@ Notable changes to this module are recorded here. Entries are curated by maintai
 - The faction border follows the shape of the token, and the hexagon border no longer changes the token shape.
 - The faction border of a token hidden from the players is drawn at half opacity for the game master.
 - A changed world setting redraws the token borders through the Foundry 14 setting `onChange` callback instead of the retired `updateSetting` hook.
+- The Factions tab of the token configuration is injected into the ApplicationV2 token configuration form and uses the application tab action instead of the retired injection helper.
+- The token configuration tab and the custom border dialog share the effective border values of the token through `getCustomBorderFormValues`, so a token without a custom override shows the colors and opacities its border is drawn with.
+- The custom border fields of the token configuration stay disabled until the custom border is enabled, and the colors and opacities are rendered with the Foundry 14 `color-picker` and `range-picker` elements.
+- Every label of the token configuration tab and of the custom border dialog is linked to its field, and the token HUD button exposes its state with `aria-pressed` and the solid Font Awesome icon.
+- The settings color pickers are added once per color setting, carry the accessible label of the row and stay in sync with the text input.
 
 ### Fixed
 
@@ -28,6 +33,7 @@ Notable changes to this module are recorded here. Entries are curated by maintai
 - Tokens placed at the canvas origin keep their border, and a frame or fill opacity of zero is honored.
 - The hexagon border applies the configured border offset.
 - The module reads the Token class from `foundry.canvas.placeables` instead of the deprecated global.
+- The token configuration tab no longer renders duplicate empty inputs inside the color and range pickers, and the custom border dialog no longer nests a form inside the form of `DialogV2`.
 
 ## [13.0.0] - 2026-12-17
 

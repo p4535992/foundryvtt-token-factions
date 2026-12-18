@@ -128,6 +128,16 @@ A token hidden from the players shows no faction border to them. The game master
 
 ![img7](./wiki/custom-picker-color-token.gif)
 
+### Factions tab of the token configuration
+
+The token configuration window of Foundry 14 gains a **Factions** tab that stores the same per-token flags:
+
+- **Enable faction border** toggles the border of the token, like the HUD button.
+- **Custom border** replaces the disposition colors of the token. The inner color, outer color, frame opacity and base opacity stay disabled until it is enabled.
+- The colors and opacities shown are the effective values of the token: a token without a custom override shows the colors its border is drawn with, and the values are stored when the token configuration is saved.
+
+The custom border dialog of the token HUD edits the same values, so both surfaces always start from the same state.
+
 # API
 
 The module exposes a client API at `game.modules.get("token-factions").api` once Foundry's `init` hook has run. Readiness, settings and remote-call helpers are documented in the [API reference](./wiki/api/api.md).

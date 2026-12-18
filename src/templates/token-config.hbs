@@ -1,77 +1,75 @@
 <div class="form-group">
-    <label>{{localize labels.enableBorder}}</label>
+    <label for="{{ moduleId }}-enable-border">{{localize labels.enableBorder}}</label>
     <div class="form-fields">
         <input
+            id="{{ moduleId }}-enable-border"
             type="checkbox"
-            data-edit="flags.{{ moduleId }}.enableBorder"
             name="flags.{{ moduleId }}.enableBorder"
-            data-dtype="Boolean"
-            value="{{ enableBorder }}"
             {{checked
             enableBorder}}
         />
     </div>
 </div>
 <div class="form-group">
-    <label>{{localize labels.customBorder}}</label>
+    <label for="{{ moduleId }}-custom-border">{{localize labels.customBorder}}</label>
     <div class="form-fields">
         <input
+            id="{{ moduleId }}-custom-border"
             type="checkbox"
-            data-edit="flags.{{ moduleId }}.customBorder"
             name="flags.{{ moduleId }}.customBorder"
-            data-dtype="Boolean"
-            value="{{ customBorder }}"
             {{checked
             customBorder}}
         />
     </div>
+    <p class="hint">{{localize labels.customBorderHint}}</p>
 </div>
 <div class="form-group">
-    <label>{{localize labels.customColorInt}}</label>
+    <label for="{{ moduleId }}-custom-color-int">{{localize labels.customColorInt}}</label>
     <div class="form-fields">
-        <color-picker value="{{ customColorInt }}" name="flags.{{ moduleId }}.customColorInt">
-            <input type="text" value="{{ customColorInt }}" />
-            <input type="color" />
-        </color-picker>
+        <color-picker
+            id="{{ moduleId }}-custom-color-int"
+            name="flags.{{ moduleId }}.customColorInt"
+            value="{{ colorInt }}"
+            data-custom-border-field
+        ></color-picker>
     </div>
 </div>
 <div class="form-group">
-    <label>{{localize labels.customColorExt}}</label>
+    <label for="{{ moduleId }}-custom-color-ext">{{localize labels.customColorExt}}</label>
     <div class="form-fields">
-        <color-picker value="{{ customColorExt }}" name="flags.{{ moduleId }}.customColorExt">
-            <input type="text" value="{{ customColorExt }}" />
-            <input type="color" />
-        </color-picker>
+        <color-picker
+            id="{{ moduleId }}-custom-color-ext"
+            name="flags.{{ moduleId }}.customColorExt"
+            value="{{ colorExt }}"
+            data-custom-border-field
+        ></color-picker>
     </div>
 </div>
 <div class="form-group">
-    <label>{{localize labels.customFrameOpacity}}</label>
+    <label for="{{ moduleId }}-custom-frame-opacity">{{localize labels.customFrameOpacity}}</label>
     <div class="form-fields">
         <range-picker
+            id="{{ moduleId }}-custom-frame-opacity"
             name="flags.{{ moduleId }}.customFrameOpacity"
-            value="{{ customFrameOpacity }}"
+            value="{{ frameOpacity }}"
             min="0"
             max="1"
             step="0.01"
-        >
-            <input type="range" min="0" max="1" step="0.01" />
-            <input type="number" min="0" max="1" step="0.01" />
-        </range-picker>
+            data-custom-border-field
+        ></range-picker>
     </div>
 </div>
-
 <div class="form-group">
-    <label>{{localize labels.customBaseOpacity}}</label>
+    <label for="{{ moduleId }}-custom-base-opacity">{{localize labels.customBaseOpacity}}</label>
     <div class="form-fields">
         <range-picker
+            id="{{ moduleId }}-custom-base-opacity"
             name="flags.{{ moduleId }}.customBaseOpacity"
-            value="{{ customBaseOpacity }}"
+            value="{{ baseOpacity }}"
             min="0"
             max="1"
             step="0.01"
-        >
-            <input type="range" min="0" max="1" step="0.01" />
-            <input type="number" min="0" max="1" step="0.01" />
-        </range-picker>
+            data-custom-border-field
+        ></range-picker>
     </div>
 </div>

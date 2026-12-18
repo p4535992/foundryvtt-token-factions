@@ -178,28 +178,24 @@
  */
 
 /**
+ * Custom border values shown by the token configuration tab and the custom border dialog.
+ * @typedef {object} TokenBorderFormValues
+ * @property {boolean} enableBorder - Whether the token draws its faction border.
+ * @property {boolean} customBorder - Whether the token uses custom border colors and opacities.
+ * @property {string} colorInt - Inner color of the token border.
+ * @property {string} colorExt - Outer color of the token border.
+ * @property {number} frameOpacity - Opacity of the token border frame.
+ * @property {number} baseOpacity - Opacity of the token border fill.
+ */
+
+/**
  * Data consumed by the token configuration tab template.
- * @typedef {object} TokenConfigContext
- * @property {string} moduleId - Module identifier used by the flag paths.
- * @property {Record<string, string>} labels - Localization keys for the tab labels.
- * @property {boolean} enableBorder - Whether the token border is enabled.
- * @property {boolean} customBorder - Whether the token uses custom border colors.
- * @property {string} customColorInt - Inner color of the token border.
- * @property {string} customColorExt - Outer color of the token border.
- * @property {number} customFrameOpacity - Opacity of the token border frame.
- * @property {number} customBaseOpacity - Opacity of the token border fill.
+ * @typedef {TokenBorderFormValues & {moduleId: string, labels: Record<string, string>}} TokenConfigContext
  */
 
 /**
  * Data consumed by the custom border dialog template.
- * @typedef {object} CustomBorderDialogContext
- * @property {string} moduleId - Module identifier used by the flag paths.
- * @property {Record<string, string>} labels - Localization keys for the dialog labels.
- * @property {boolean} currentCustomBorder - Whether custom colors are currently enabled.
- * @property {string} currentCustomColorTokenInt - Current inner color.
- * @property {string} currentCustomColorTokenExt - Current outer color.
- * @property {number} currentCustomColorTokenFrameOpacity - Current frame opacity.
- * @property {number} currentCustomColorTokenBaseOpacity - Current fill opacity.
+ * @typedef {TokenBorderFormValues & {moduleId: string, labels: Record<string, string>}} CustomBorderDialogContext
  */
 
 export {};

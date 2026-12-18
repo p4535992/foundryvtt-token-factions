@@ -1,68 +1,58 @@
-<form class="flexcol" style="margin-bottom: 8px">
-    <div class="form-group">
-        <label>{{localize labels.customBorder}}</label>
-        <div class="form-fields">
-            <input
-                type="checkbox"
-                data-edit="flags.{{ moduleId }}.customBorder"
-                name="flags.{{ moduleId }}.customBorder"
-                data-dtype="Boolean"
-                value="{{ currentCustomBorder }}"
-                {{checked
-                currentCustomBorder}}
-            />
-        </div>
+<div class="form-group slim">
+    <label for="{{ moduleId }}-dialog-custom-border">{{localize labels.customBorder}}</label>
+    <div class="form-fields">
+        <input
+            id="{{ moduleId }}-dialog-custom-border"
+            type="checkbox"
+            name="flags.{{ moduleId }}.customBorder"
+            {{checked
+            customBorder}}
+        />
     </div>
-
-    <div class="form-group slim">
-        <label>{{localize labels.customColorInt}}</label>
-        <div class="form-fields">
-            <color-picker value="{{ currentCustomColorTokenInt }}" name="flags.{{ moduleId }}.customColorInt">
-                <input type="text" value="{{ currentCustomColorTokenInt }}" />
-                <input type="color" />
-            </color-picker>
-        </div>
+</div>
+<div class="form-group slim">
+    <label for="{{ moduleId }}-dialog-color-int">{{localize labels.customColorInt}}</label>
+    <div class="form-fields">
+        <color-picker
+            id="{{ moduleId }}-dialog-color-int"
+            name="flags.{{ moduleId }}.customColorInt"
+            value="{{ colorInt }}"
+        ></color-picker>
     </div>
-
-    <div class="form-group slim">
-        <label>{{localize labels.customColorExt}}</label>
-        <div class="form-fields">
-            <color-picker value="{{ currentCustomColorTokenExt }}" name="flags.{{ moduleId }}.customColorExt">
-                <input type="text" value="{{ currentCustomColorTokenExt }}" />
-                <input type="color" />
-            </color-picker>
-        </div>
+</div>
+<div class="form-group slim">
+    <label for="{{ moduleId }}-dialog-color-ext">{{localize labels.customColorExt}}</label>
+    <div class="form-fields">
+        <color-picker
+            id="{{ moduleId }}-dialog-color-ext"
+            name="flags.{{ moduleId }}.customColorExt"
+            value="{{ colorExt }}"
+        ></color-picker>
     </div>
-
-    <div class="form-group slim">
-        <label>{{localize labels.customFrameOpacity}}</label>
-        <div class="form-fields">
-            <range-picker
-                name="flags.{{ moduleId }}.customFrameOpacity"
-                value="{{ currentCustomColorTokenFrameOpacity }}"
-                min="0"
-                max="1"
-                step="0.01"
-            >
-                <input type="range" min="0" max="1" step="0.01" />
-                <input type="number" min="0" max="1" step="0.01" />
-            </range-picker>
-        </div>
+</div>
+<div class="form-group slim">
+    <label for="{{ moduleId }}-dialog-frame-opacity">{{localize labels.customFrameOpacity}}</label>
+    <div class="form-fields">
+        <range-picker
+            id="{{ moduleId }}-dialog-frame-opacity"
+            name="flags.{{ moduleId }}.customFrameOpacity"
+            value="{{ frameOpacity }}"
+            min="0"
+            max="1"
+            step="0.01"
+        ></range-picker>
     </div>
-
-    <div class="form-group slim">
-        <label>{{localize labels.customBaseOpacity}}</label>
-        <div class="form-fields">
-            <range-picker
-                name="flags.{{ moduleId }}.customBaseOpacity"
-                value="{{ currentCustomColorTokenBaseOpacity }}"
-                min="0"
-                max="1"
-                step="0.01"
-            >
-                <input type="range" min="0" max="1" step="0.01" />
-                <input type="number" min="0" max="1" step="0.01" />
-            </range-picker>
-        </div>
+</div>
+<div class="form-group slim">
+    <label for="{{ moduleId }}-dialog-base-opacity">{{localize labels.customBaseOpacity}}</label>
+    <div class="form-fields">
+        <range-picker
+            id="{{ moduleId }}-dialog-base-opacity"
+            name="flags.{{ moduleId }}.customBaseOpacity"
+            value="{{ baseOpacity }}"
+            min="0"
+            max="1"
+            step="0.01"
+        ></range-picker>
     </div>
-</form>
+</div>

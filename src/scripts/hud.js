@@ -6,6 +6,7 @@
 import { FLAGS, MODULE_ID, MODULE_PATH, translationKey } from "./constants.js";
 import { logger } from "./logger.js";
 import { ModuleSettings } from "./settings.js";
+import { getCustomBorderFormValues } from "./token-border-form.js";
 
 /** Action registered on the token HUD application of Foundry 14. */
 const BORDER_ACTION = "factionBorder";
@@ -74,10 +75,11 @@ function addBorderToggle(app, html) {
   button.classList.toggle("active", Boolean(factionEnableFlag));
   button.dataset.action = BORDER_ACTION;
   button.setAttribute("aria-label", label);
+  button.setAttribute("aria-pressed", String(Boolean(factionEnableFlag)));
   button.setAttribute("data-tooltip", "");
 
   const icon = document.createElement("i");
-  icon.classList.add("fas", "fa-angry");
+  icon.className = "fa-solid fa-angry";
   icon.inert = true;
   button.append(icon);
 
@@ -141,6 +143,7 @@ async function toggleBorder(_event, target) {
   }
 
   target?.classList.toggle("active", !isBorderEnabled);
+  target?.setAttribute("aria-pressed", String(!isBorderEnabled));
 }
 
 /**
@@ -155,33 +158,20 @@ async function toggleCustomBorder(_event, _target) {
     return;
   }
 
-  const currentCustomBorder = tokenTmp.getFactionCustomBorder() ?? false;
-  const currentCustomColorTokenInt = tokenTmp.document.getFlag(MODULE_ID, FLAGS.FACTION_CUSTOM_COLOR_INT) || "#000000";
-  const currentCustomColorTokenExt = tokenTmp.document.getFlag(MODULE_ID, FLAGS.FACTION_CUSTOM_COLOR_EXT) || "#000000";
-  const currentCustomColorTokenFrameOpacity =
-    tokenTmp.document.getFlag(MODULE_ID, FLAGS.FACTION_CUSTOM_FRAME_OPACITY) || 0.5;
-  const currentCustomColorTokenBaseOpacity =
-    tokenTmp.document.getFlag(MODULE_ID, FLAGS.FACTION_CUSTOM_BASE_OPACITY) || 0.5;
-
-  const templateData = {
-    moduleId: MODULE_ID,
-    labels: {
-      customBorder: translationKey("tokeconfig.customBorder"),
-      customColorInt: translationKey("tokeconfig.customColorInt"),
-      customColorExt: translationKey("tokeconfig.customColorExt"),
-      customFrameOpacity: translationKey("tokeconfig.customFrameOpacity"),
-      customBaseOpacity: translationKey("tokeconfig.customBaseOpacity"),
-    },
-    currentCustomBorder,
-    currentCustomColorTokenInt,
-    currentCustomColorTokenExt,
-    currentCustomColorTokenFrameOpacity,
-    currentCustomColorTokenBaseOpacity,
-  };
-
+  const defaults = getCustomBorderFormValues(tokenTmp.document, tokenTmp);
   const dialogContent = await foundry.applications.handlebars.renderTemplate(
     `${MODULE_PATH}/templates/custom-border-dialog.hbs`,
-    templateData,
+    {
+      moduleId: MODULE_ID,
+      labels: {
+        customBorder: translationKey("tokeconfig.customBorder"),
+        customColorInt: translationKey("tokeconfig.customColorInt"),
+        customColorExt: translationKey("tokeconfig.customColorExt"),
+        customFrameOpacity: translationKey("tokeconfig.customFrameOpacity"),
+        customBaseOpacity: translationKey("tokeconfig.customBaseOpacity"),
+      },
+      ...defaults,
+    },
   );
 
   const values = await foundry.applications.api.DialogV2.wait({
@@ -193,14 +183,7 @@ async function toggleCustomBorder(_event, _target) {
         label: game.i18n.localize(translationKey("label.applyCustomColor")),
         icon: "fa-solid fa-check",
         default: true,
-        callback: (_event, button) =>
-          readCustomBorderForm(button.form, {
-            customBorder: currentCustomBorder,
-            customColorInt: currentCustomColorTokenInt,
-            customColorExt: currentCustomColorTokenExt,
-            customFrameOpacity: currentCustomColorTokenFrameOpacity,
-            customBaseOpacity: currentCustomColorTokenBaseOpacity,
-          }),
+        callback: (_event, button) => readCustomBorderForm(button.form, defaults),
       },
       {
         action: "cancel",
@@ -234,25 +217,25 @@ async function toggleCustomBorder(_event, _target) {
 /**
  * Read the custom border dialog form, keeping the current value of every missing field.
  * @param {HTMLFormElement} form - Form of the dialog.
- * @param {{customBorder: boolean, customColorInt: string, customColorExt: string, customFrameOpacity: number, customBaseOpacity: number}} defaults - Values shown by the dialog.
+ * @param {import("./types.js").TokenBorderFormValues} defaults - Values shown by the dialog.
  * @returns {{customBorder: boolean, customColorInt: string, customColorExt: string, customFrameOpacity: number, customBaseOpacity: number}} Values to apply.
  */
 function readCustomBorderForm(form, defaults) {
-  const checkbox = form.querySelector(`input[data-edit='flags.${MODULE_ID}.customBorder']`);
-  const colorInt = form.querySelector(`color-picker[name='flags.${MODULE_ID}.customColorInt'] input[type='text']`);
-  const colorExt = form.querySelector(`color-picker[name='flags.${MODULE_ID}.customColorExt'] input[type='text']`);
-  const frameOpacity = form.querySelector(
-    `range-picker[name='flags.${MODULE_ID}.customFrameOpacity'] input[type='number']`,
-  );
-  const baseOpacity = form.querySelector(
-    `range-picker[name='flags.${MODULE_ID}.customBaseOpacity'] input[type='number']`,
-  );
+  const formData = new foundry.applications.ux.FormDataExtended(form);
+  const flags = foundry.utils.expandObject(formData.object).flags?.[MODULE_ID] ?? {};
 
   return {
-    customBorder: checkbox?.checked ?? defaults.customBorder,
-    customColorInt: colorInt?.value || defaults.customColorInt,
-    customColorExt: colorExt?.value || defaults.customColorExt,
-    customFrameOpacity: parseFloat(frameOpacity?.value) || defaults.customFrameOpacity,
-    customBaseOpacity: parseFloat(baseOpacity?.value) || defaults.customBaseOpacity,
+    customBorder:
+      typeof flags[FLAGS.FACTION_CUSTOM_BORDER] === "boolean"
+        ? flags[FLAGS.FACTION_CUSTOM_BORDER]
+        : defaults.customBorder,
+    customColorInt: flags[FLAGS.FACTION_CUSTOM_COLOR_INT] || defaults.colorInt,
+    customColorExt: flags[FLAGS.FACTION_CUSTOM_COLOR_EXT] || defaults.colorExt,
+    customFrameOpacity: Number.isFinite(flags[FLAGS.FACTION_CUSTOM_FRAME_OPACITY])
+      ? flags[FLAGS.FACTION_CUSTOM_FRAME_OPACITY]
+      : defaults.frameOpacity,
+    customBaseOpacity: Number.isFinite(flags[FLAGS.FACTION_CUSTOM_BASE_OPACITY])
+      ? flags[FLAGS.FACTION_CUSTOM_BASE_OPACITY]
+      : defaults.baseOpacity,
   };
 }

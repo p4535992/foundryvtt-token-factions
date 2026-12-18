@@ -154,18 +154,18 @@
     },
     "tokeconfig": {
       "factions": "Factions",
-      "enableBorder": "Enable border",
+      "enableBorder": "Enable faction border",
       "customBorder": "Custom border",
-      "customColorInt": "Custom color token (INT)",
-      "customColorExt": "Custom color token (EXT)",
-      "customFrameOpacity": "Custom color token Frame Opacity",
-      "customBaseOpacity": "Custom color token Base Opacity",
-      "customColor": "Custom color faction"
+      "customBorderHint": "Use the colors and opacities below for this token only.",
+      "customColorInt": "Inner color",
+      "customColorExt": "Outer color",
+      "customFrameOpacity": "Frame opacity",
+      "customBaseOpacity": "Base opacity"
     },
     "label": {
-      "chooseCustomColorToken": "Choose toogle border faction color",
-      "applyCustomColor": "Apply custom color",
-      "doNothing": "Do nothing",
+      "chooseCustomColorToken": "Custom faction border",
+      "applyCustomColor": "Apply",
+      "doNothing": "Cancel",
       "toggleBorderFaction": "Toggle faction border"
     },
     "controls": {
