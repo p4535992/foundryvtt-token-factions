@@ -22,7 +22,7 @@ This is a maintained continuation of [Token Factions](https://github.com/Voldema
 
 ![Scene illustrating colored token faction frames](wiki/module-on.png)
 
-*Illustrative screenshot from an earlier version. Artwork and assets kindly provided by and used with permission of [Caeora](https://www.caeora.com/).*
+_Illustrative screenshot from an earlier version. Artwork and assets kindly provided by and used with permission of [Caeora](https://www.caeora.com/)._
 
 [Documentation](wiki/README.md) · [API](wiki/api/api.md) · [Changelog](CHANGELOG.md)
 
@@ -56,10 +56,10 @@ For a specific version, use the `module.json` asset from its [release page](http
 
 Open **Configure Settings → Token Factions**. The **Generate Faction Color From** setting offers two choices:
 
-| Color source | Behavior |
-| --- | --- |
-| A Token's Disposition | Uses the configured palette for controlled, friendly, neutral, hostile and party tokens. On player clients, owned tokens use the controlled color; other actors with a player owner use the party color. |
-| An Actor's Folder Color | Uses the actor folder's color as the inner color and the configured actor folder external color as the outer color. A token without a usable folder color may have no faction frame. |
+| Color source            | Behavior                                                                                                                                                                                                 |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A Token's Disposition   | Uses the configured palette for controlled, friendly, neutral, hostile and party tokens. On player clients, owned tokens use the controlled color; other actors with a player owner use the party color. |
+| An Actor's Folder Color | Uses the actor folder's color as the inner color and the configured actor folder external color as the outer color. A token without a usable folder color may have no faction frame.                     |
 
 The disposition colors themselves are editable in the module settings; there is no separate custom-disposition source to enable. To give a single token different colors, use its **Factions** tab or the HUD dialog.
 
@@ -67,11 +67,11 @@ The disposition colors themselves are editable in the module settings; there is 
 
 Choose **Flat** for a solid-color frame or **Beveled** for a textured, elliptical ring. The flat renderer follows the token shape (including circular, square and hexagonal tokens), unless **Circular Borders** is enabled. The beveled renderer uses its own ring geometry.
 
-| Flat frame | Beveled frame |
-| --- | --- |
+| Flat frame                                       | Beveled frame                                          |
+| ------------------------------------------------ | ------------------------------------------------------ |
 | ![Flat frame example](wiki/flat-frame-style.png) | ![Beveled frame example](wiki/beveled-frame-style.png) |
 
-*Illustrative screenshots from earlier versions.*
+_Illustrative screenshots from earlier versions._
 
 Use **Fill the texture** to show the colored base, **Base Opacity** to adjust the fill and **Frame Opacity** to adjust the faction graphics. For a border without a fill, turn off **Fill the texture**. Use **Border Width**, **Border Offset**, **Grid Scaling** and **Scale Borders** to fit the frame to your tokens.
 
@@ -105,36 +105,36 @@ If at least one token has its faction border enabled, the action disables the fa
 
 All appearance, palette and HUD settings below are **world-scoped**. Only debugging is client-scoped. The defaults are those registered by the module, not necessarily those already saved in an existing world.
 
-| Setting | Default | Description |
-| --- | --- | --- |
-| Enable Faction for all tokens | On | Enable faction borders by default, unless overridden on a token. |
-| Generate Faction Color From | Token disposition | Use disposition or actor folder colors. |
-| Fill the texture | On | Draw the colored base. |
-| Base Opacity | 0.5 | Fill opacity, from 0 to 1. |
-| Frame Render Style | Flat | Flat or Beveled. |
-| Frame Opacity | 1 | Faction frame opacity, from 0 to 1. |
-| Remove Borders | None | None, Non Owned or All; filters the faction borders rendered for the current user. |
-| Selected Token Borders | Off | Double the faction border width of controlled tokens. |
-| Border Width | 4 px | Set the frame thickness. |
-| Grid Scaling | Off | Scale the width relative to a 100 px grid. |
-| Border Offset | 0 | Adjust the frame offset. |
-| Circular Borders | Off | Force a circular outline in the flat renderer. |
-| Scale Borders | Off | Follow the token texture scale. |
-| Token Faction HUD element | On | Show the faction button in the GM's token HUD. |
-| HUD Column | Right | Left or right. |
-| HUD Top/Bottom | Bottom | Top or bottom of the chosen column. |
-| Color: Actor Folder External | `#000000` | Outer color when using actor folder colors. |
-| Enable debugging | Off | Write additional module messages to the current client's browser console. |
+| Setting                       | Default           | Description                                                                        |
+| ----------------------------- | ----------------- | ---------------------------------------------------------------------------------- |
+| Enable Faction for all tokens | On                | Enable faction borders by default, unless overridden on a token.                   |
+| Generate Faction Color From   | Token disposition | Use disposition or actor folder colors.                                            |
+| Fill the texture              | On                | Draw the colored base.                                                             |
+| Base Opacity                  | 0.5               | Fill opacity, from 0 to 1.                                                         |
+| Frame Render Style            | Flat              | Flat or Beveled.                                                                   |
+| Frame Opacity                 | 1                 | Faction frame opacity, from 0 to 1.                                                |
+| Remove Borders                | None              | None, Non Owned or All; filters the faction borders rendered for the current user. |
+| Selected Token Borders        | Off               | Double the faction border width of controlled tokens.                              |
+| Border Width                  | 4 px              | Set the frame thickness.                                                           |
+| Grid Scaling                  | Off               | Scale the width relative to a 100 px grid.                                         |
+| Border Offset                 | 0                 | Adjust the frame offset.                                                           |
+| Circular Borders              | Off               | Force a circular outline in the flat renderer.                                     |
+| Scale Borders                 | Off               | Follow the token texture scale.                                                    |
+| Token Faction HUD element     | On                | Show the faction button in the GM's token HUD.                                     |
+| HUD Column                    | Right             | Left or right.                                                                     |
+| HUD Top/Bottom                | Bottom            | Top or bottom of the chosen column.                                                |
+| Color: Actor Folder External  | `#000000`         | Outer color when using actor folder colors.                                        |
+| Enable debugging              | Off               | Write additional module messages to the current client's browser console.          |
 
 The inner and outer colors of each disposition can also be edited:
 
-| Color | Default inner color | Default external color |
-| --- | --- | --- |
-| Controlled | `#FF9829` | `#000000` |
-| Hostile | `#E72124` | `#000000` |
-| Friendly | `#43DFDF` | `#000000` |
-| Neutral | `#F1D836` | `#000000` |
-| Party | `#33BC4E` | `#000000` |
+| Color      | Default inner color | Default external color |
+| ---------- | ------------------- | ---------------------- |
+| Controlled | `#FF9829`           | `#000000`              |
+| Hostile    | `#E72124`           | `#000000`              |
+| Friendly   | `#43DFDF`           | `#000000`              |
+| Neutral    | `#F1D836`           | `#000000`              |
+| Party      | `#33BC4E`           | `#000000`              |
 
 The GM can restore the module's visible settings through **Reset settings to default**. The reset operates on settings, not the individual token flags.
 
@@ -146,13 +146,13 @@ All information about the API, readiness, settings, token and scene operations, 
 
 ## Compatibility
 
-| Component | Support |
-| --- | --- |
-| Foundry VTT | Version 14 only, according to the current manifest. |
-| Game systems | No required game system. Runtime checks are documented for D&D5e 6.1.2 on Foundry 14.371. |
-| Token geometry | Square, circular and hexagonal token shapes with the flat renderer. |
-| libWrapper | Not required. No module wrappers are currently registered; the repository retains a basic fallback adapter for potential integrations. |
-| socketlib | Not required. The module uses Foundry's native query service. |
+| Component      | Support                                                                                                                                                                                 |
+| -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Foundry VTT    | Version 14 only, according to the current manifest.                                                                                                                                     |
+| Game systems   | No required game system. Runtime checks are documented for D&D5e 6.1.2 on Foundry 14.371.                                                                                               |
+| Token geometry | Square, circular and hexagonal token shapes with the flat renderer.                                                                                                                     |
+| libWrapper     | Not required. No module wrappers are currently registered; the repository retains a basic fallback adapter for potential integrations.                                                  |
+| socketlib      | Not required. The module uses Foundry's native query service.                                                                                                                           |
 | Border Control | Both modules can run in the same world, but their graphics may overlap. Border Control's border is drawn above the faction frame where they overlap in the documented integration test. |
 
 See the [verification record](wiki/verification.md) for the scenarios tested on Foundry 14.371. Other versions of Foundry or combinations of third-party rendering modules are not claimed as verified.
