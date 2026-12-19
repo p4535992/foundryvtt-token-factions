@@ -22,8 +22,6 @@ Artwork and assets kindly provided by and used with permission of Caeora. [www.c
 
 **This is a keeping up to date of the idea of [Voldemalort](https://github.com/Voldemalort) and is project [Token Factions (original)](https://github.com/Voldemalort/token-factions) wishing him all the best possible**
 
-## NOTE: This module is under maintenance, I have no plans to update or add features. However, I will try to fix any bugs as possible. Any contribution is welcome.
-
 ## Installation
 
 It's always easiest to install modules from the in game add-on browser.
