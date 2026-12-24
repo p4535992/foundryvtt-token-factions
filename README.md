@@ -1,5 +1,8 @@
 # Token Factions
 
+> [!NOTE]
+> Please [report any issues or feature requests here](https://github.com/p4535992/foundryvtt-token-factions/issues)!
+
 [![Latest release](https://img.shields.io/github/v/release/p4535992/foundryvtt-token-factions?style=for-the-badge)](https://github.com/p4535992/foundryvtt-token-factions/releases/latest)
 [![Foundry VTT](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fp4535992%2Ffoundryvtt-token-factions%2Fmain%2Fsrc%2Fmodule.json&query=%24.compatibility.verified&label=Foundry%20VTT&color=orange&style=for-the-badge)](https://foundryvtt.com/)
 [![Latest release downloads](https://img.shields.io/github/downloads/p4535992/foundryvtt-token-factions/latest/module.zip?label=Downloads%20%28latest%29&color=2b82fc&style=for-the-badge)](https://github.com/p4535992/foundryvtt-token-factions/releases/latest)
